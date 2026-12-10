@@ -1,4 +1,4 @@
-# Math accuracy — Member 1
+# Math accuracy — Andrew
 
 Implementation pending. Select a fixed dataset with reference answers and document split, sample count, selection seed, and IDs. MT-Bench's 10 math questions are a small pilot; consider GSM8K for broader coverage.
 

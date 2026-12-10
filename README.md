@@ -28,10 +28,10 @@ These labels describe intended conditions, not verified Ollama tags. Use the sam
 
 | Owner | Investigation | Evaluation plan |
 | --- | --- | --- |
-| Member 1 — name pending | Math | Accuracy against validated reference answers; dataset selection pending |
-| Member 2 — name pending | Coding | Fraction of solutions passing validated tests; dataset selection pending |
+| Andrew | Math | Accuracy against validated reference answers; dataset selection pending |
+| Kevin | Coding | Fraction of solutions passing validated tests; dataset selection pending |
 | Micah | Speed | All 80 MT-Bench first-turn prompts, three repetitions per condition |
-| Member 4 — name pending | Resources | Model file size, inference RAM and GPU memory; coordinate prompts with Micah |
+| Elizabeth | Resources | Model file size, inference RAM and GPU memory; coordinate prompts with Micah |
 
 Every experiment must reuse its selected questions across all five variants. The team can use different datasets for different tasks. MT-Bench has only 10 math and 10 coding questions; GSM8K and HumanEval are possible supplements. Dataset choices must be fixed before collecting final results.
 

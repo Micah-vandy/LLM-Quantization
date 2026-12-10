@@ -1,4 +1,4 @@
-# Memory and storage — Member 4
+# Memory and storage — Elizabeth
 
 Implementation pending. Coordinate prompt data, context size, output cap, and hardware with the speed experiment.
 

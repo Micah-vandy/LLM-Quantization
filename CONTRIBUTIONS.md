@@ -4,10 +4,10 @@
 
 | Member | Experiment | Additional responsibility |
 | --- | --- | --- |
-| Member 1 — name pending | Math accuracy | Introduction and background research |
-| Member 2 — name pending | Code correctness | Quantization theory and technical citations |
+| Andrew | Math accuracy | Introduction and background research |
+| Kevin | Code correctness | Quantization theory and technical citations |
 | Micah (@Micah-vandy) | Generation speed | Repository organization and setup/run instructions |
-| Member 4 — name pending | RAM, GPU memory, and storage | Sources, licenses, and presentation organization |
+| Elizabeth | RAM, GPU memory, and storage | Sources, licenses, and presentation organization |
 
 Each member owns their implementation, evaluation, results, figures, discussion, limitations, and presentation section. The team jointly interprets trade-offs and writes conclusions.
 
