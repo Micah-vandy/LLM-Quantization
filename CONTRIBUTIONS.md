@@ -18,6 +18,3 @@ Record actual work here; planned ownership is not evidence of completed contribu
 | Date | Contributor | Completed work | Commit or pull request |
 | --- | --- | --- | --- |
 
-## Tool assistance
-
-The initial scaffold, documentation templates, and prompt preparation script were prepared with Codex assistance at Micah's request. Team members must review and understand the materials and follow the course's AI-use requirements. No experiments or findings are claimed by this scaffold.
