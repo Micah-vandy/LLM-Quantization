@@ -1,0 +1,5 @@
+# Initial dependencies; lock the tested environment before final experiments.
+ollama
+pandas
+matplotlib
+psutil

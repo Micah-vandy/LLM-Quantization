@@ -1,0 +1,21 @@
+{
+  "source_url": "https://raw.githubusercontent.com/lm-sys/FastChat/587d5cfa1609a43d192cedb8441cac3c17db105d/fastchat/llm_judge/data/mt_bench/question.jsonl",
+  "source_revision": "587d5cfa1609a43d192cedb8441cac3c17db105d",
+  "retrieved_at_utc": "2026-12-10T00:34:55.959915+00:00",
+  "source_sha256": "119565adbab82227089cefdb44c8d7e2cf04dc0a0ec233634c82e7d4e2a944f7",
+  "derived_sha256": "0749f6e3de2db88646ed369e921ee7f6a55dc24852a63f1792e0db30a0a10ca0",
+  "count": 80,
+  "category_counts": {
+    "coding": 10,
+    "extraction": 10,
+    "humanities": 10,
+    "math": 10,
+    "reasoning": 10,
+    "roleplay": 10,
+    "stem": 10,
+    "writing": 10
+  },
+  "transformation": "Keep question_id, category, and unchanged turns[0] as prompt; omit other fields and follow-up turns.",
+  "upstream_license_url": "https://raw.githubusercontent.com/lm-sys/FastChat/587d5cfa1609a43d192cedb8441cac3c17db105d/LICENSE",
+  "upstream_license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+}

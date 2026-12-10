@@ -1,0 +1,15 @@
+{
+  "status": "proposed_settings_validate_in_pilot",
+  "prompt_file": "data/mt_bench_first_turn.jsonl",
+  "repetitions": 3,
+  "warmup_requests_per_model_session": 1,
+  "concurrent_requests": 1,
+  "fresh_conversation_per_request": true,
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 2048,
+    "num_predict": 256
+  },
+  "note": "No benchmark runner consumes this file yet. Validate token lengths and settings before freezing the protocol. num_predict is a cap, not a fixed response length."
+}

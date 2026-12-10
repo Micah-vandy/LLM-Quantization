@@ -1,0 +1,12 @@
+{
+  "base_checkpoint": "Qwen/Qwen2.5-3B-Instruct",
+  "base_revision": null,
+  "status": "planned_artifacts_not_verified",
+  "conditions": [
+    {"condition": "FP16", "quantization": "F16", "ollama_model": null, "source_url": null, "source_revision": null, "gguf_sha256": null},
+    {"condition": "Q8", "quantization": "Q8_0", "ollama_model": null, "source_url": null, "source_revision": null, "gguf_sha256": null},
+    {"condition": "Q6", "quantization": "Q6_K", "ollama_model": null, "source_url": null, "source_revision": null, "gguf_sha256": null},
+    {"condition": "Q4", "quantization": "Q4_K_M", "ollama_model": null, "source_url": null, "source_revision": null, "gguf_sha256": null},
+    {"condition": "Q2", "quantization": "Q2_K", "ollama_model": null, "source_url": null, "source_revision": null, "gguf_sha256": null}
+  ]
+}
