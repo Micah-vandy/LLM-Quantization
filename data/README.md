@@ -8,4 +8,4 @@ Speed uses all 80 first-turn MT-Bench prompts, covering eight categories. Run `p
 
 Each extracted prompt is sent independently. Do not include answers, reference solutions, or previous conversations in the speed requests. Preserve this snapshot for all conditions and report any later dataset changes.
 
-The data is adapted from LMSYS FastChat. See [sources](../docs/sources.md), [notices](../THIRD_PARTY_NOTICES.md), and the bundled upstream license. Other experiment datasets are still to be selected and documented.
+The data is adapted from LMSYS FastChat. See [sources](../docs/sources.md) and the bundled upstream license in [licenses/FastChat-LICENSE](../licenses/FastChat-LICENSE). Other experiment datasets are still to be selected and documented.

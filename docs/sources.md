@@ -12,7 +12,7 @@
 - [MT-Bench questions in FastChat](https://github.com/lm-sys/FastChat/blob/main/fastchat/llm_judge/data/mt_bench/question.jsonl).
 - Snapshot revision: `587d5cfa1609a43d192cedb8441cac3c17db105d`.
 - Use: all 80 first-turn questions for timing. The original category names and IDs are retained.
-- The FastChat repository's Apache-2.0 license is included at licenses/FastChat-LICENSE. See THIRD_PARTY_NOTICES.md for attribution and the extraction modification.
+- The FastChat repository's Apache-2.0 license is included at licenses/FastChat-LICENSE. The extracted first-turn file keeps only each question's ID, category, and unchanged first-turn text.
 - Citation: Zheng et al. (2023), [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685).
 
 ## Optional accuracy datasets (not yet selected)

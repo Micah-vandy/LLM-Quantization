@@ -309,8 +309,6 @@ Pending. Conclusions must follow the observed evidence.
 - [docs/presentation.md](docs/presentation.md): presentation and submission checklist.
 - [CONTRIBUTING.md](CONTRIBUTING.md): team Git workflow.
 
-Model weights are excluded from Git. Third-party assets retain their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The team has not yet selected a license for its original code.
-
 ## Team and roles
 
 | Member | Experiment | Other responsibility | What they did |
