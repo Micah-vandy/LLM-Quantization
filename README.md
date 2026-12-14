@@ -116,7 +116,7 @@ These tests use synthetic responses to validate software behavior, not to measur
 
 Put measured records in [results/](results/README.md) and plots in [figures/](figures/README.md). Report variability, sample counts, and failures.
 
-### 4.1 Math accuracy — Andrew
+### 4.1 Math accuracy
 
 Pending.
 
@@ -134,7 +134,7 @@ Pending.
 
 Each model got one try per problem with randomness turned off and a length limit of 512 tokens. Everything was run on an Apple M1 Pro with 16 GB of memory using Ollama 0.34.3. The failure breakdown and run instructions are in [experiments/coding/README.md](experiments/coding/README.md).
 
-### 4.3 Generation speed — Micah
+### 4.3 Generation speed
 
 On the 45 prompts where every version returned a response in all three repetitions, **Q4 generated tokens at 2.19 times the FP16 rate**. Mean client request time fell from 3.99 to 2.93 seconds, a 26.5% reduction.
 
@@ -152,13 +152,13 @@ Timing uses 135 responses per version. Completion includes every scheduled reque
 
 [Full analysis](results/speed/README.md) · [PDF](results/speed/Micah-Speed-Report.pdf) · [Comparison tables](results/speed/comparisons.csv) · [Completion rates](results/speed/completion.csv) · [Run metadata](results/speed/run.json)
 
-### 4.4 RAM, GPU memory, and storage — Elizabeth
+### 4.4 RAM, GPU memory, and storage
 
 Pending.
 
 ## 5. Discussion
 
-### 5.1 Math — Andrew
+### 5.1 Math
 
 Pending.
 
@@ -166,7 +166,7 @@ Pending.
 
 Shrinking the model all the way down to Q4 did not make it any worse at coding. Q8, Q6, and Q4 all scored within about 2 points of the original, and none of those differences were big enough to be more than random chance. Q4 got the same score while being less than a third of the size. Getting the same score does not mean the models act exactly the same though, since Q4 missed 13 problems that FP16 solved and solved 12 that FP16 missed. Q2 failed completely and scored 0%, writing repeated numbers like "4333333" instead of code. This same file also failed on simple questions that had nothing to do with code, while Qwen's official Q2 file answered normally. Micah saw the same thing on a different computer with a newer version of Ollama, where Q2 also wrote repeated digits. Because of this, the Q2 result is most likely caused by a broken file and not by the real effect of shrinking to 2 bits.
 
-### 5.3 Speed — Micah
+### 5.3 Speed
 
 Q2 generated tokens fastest, yet only **56.25%** of its requests returned a response. The same 35 prompts hit Ollama’s repeat limit in all three repetitions, even after a retry. Every Q2 response that came back reached the 256-token cap. For example, when asked to draft an email, [Q2 produced repeated digits](results/speed/README.md#what-q2-returned-on-an-email-task). A returned response can still be unusable.
 
@@ -174,11 +174,11 @@ Excluding those 35 prompts changed the mix of tasks, especially coding and extra
 
 ![Average time saved relative to FP16 across all 80 prompts, with paired 95% intervals](figures/speed/latency-savings.png)
 
-### 5.4 Resources — Elizabeth
+### 5.4 Resources
 
 Pending.
 
-### 5.5 Combined trade-offs — team
+### 5.5 Combined trade-offs
 
 Pending.
 
@@ -186,16 +186,16 @@ Pending.
 
 ### Per-experiment limitations
 
-- **Math (Andrew):** pending.
+- **Math** Pending.
 - **Code** Each model only got one try per problem, so each score could be off by about 7 points. Qwen may have seen these problems during training. The code is pulled out of each answer automatically, the Q2 file is most likely broken, the versions use slightly different shrinking methods, and everything was run on one laptop.
-- **Speed (Micah)** **Q4 offered the best combination of speed and completion on this machine.** That conclusion applies to warm, single-request inference with Qwen2.5-3B-Instruct, Ollama 0.40.22 and a 256-token output limit. Timing excludes failed attempts and recovery. A different GPU, model conversion, runtime or output length could change the ranking. The experiment cannot isolate the cause of Q2’s failures. The team’s overall recommendation also depends on Andrew’s math accuracy, Kevin’s code correctness and Elizabeth’s resource measurements.
-- **Resources (Elizabeth):** pending.
+- **Speed** **Q4 offered the best combination of speed and completion on this machine.** That conclusion applies to warm, single-request inference with Qwen2.5-3B-Instruct, Ollama 0.40.22 and a 256-token output limit. Timing excludes failed attempts and recovery. A different GPU, model conversion, runtime or output length could change the ranking. The experiment cannot isolate the cause of Q2’s failures. The team’s overall recommendation also depends on Andrew’s math accuracy, Kevin’s code correctness and Elizabeth’s resource measurements.
+- **Resources** Pending.
 
 ### Shared limitations
 
 One model family and size, limited tasks, hardware dependence, benchmark familiarity, mixed quantization schemes, and a fixed output cap. First-turn timing does not establish multi-turn conversation quality or long-context performance.
 
-### Conclusions and next steps — team
+### Conclusions and next steps
 
 Pending. Conclusions must follow the observed evidence.
 
