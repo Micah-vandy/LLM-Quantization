@@ -2,7 +2,7 @@
 
 A four-person investigation of how quantization affects **Qwen2.5-3B-Instruct**, running locally through **Ollama and Python**.
 
-**Status:** Speed (Micah) and code correctness (Kevin) experiments complete. Math (Andrew) and resource (Elizabeth) experiments pending.
+**Status:** Speed (Micah), code correctness (Kevin), and math accuracy (Andrew) experiments complete. The math grading is a first pass that Andrew is still reviewing. The resource experiment (Elizabeth) is pending.
 
 **[Speed comparison](results/speed/README.md) · [PDF report](results/speed/Micah-Speed-Report.pdf) · [Measurements](results/speed/measurements.csv) · [Coding results](experiments/coding/README.md)**
 
@@ -32,7 +32,7 @@ Exact Ollama tags, published manifest/model-layer hashes, and source links are r
 
 | Owner | Investigation | Evaluation plan |
 | --- | --- | --- |
-| Andrew | Math | Accuracy against validated reference answers; dataset selection pending |
+| Andrew | Math | The 10 MT-Bench math conversations (20 questions), each answer graded right or wrong against a fixed answer key (results in section 4.1) |
 | Kevin | Coding | HumanEval (164 coding problems with tests), percent of problems solved, and a comparison against FP16 on each problem ([details](experiments/coding/README.md)) |
 | Micah | Speed | All 80 MT-Bench first-turn prompts, three repetitions per condition |
 | Elizabeth | Resources | Model file size, inference RAM and GPU memory; coordinate prompts with Micah |
@@ -118,7 +118,77 @@ Put measured records in [results/](results/README.md) and plots in [figures/](fi
 
 ### 4.1 Math accuracy
 
-Pending.
+This test used the 10 math conversations from MT-Bench. Each conversation has a first question and a follow-up question that builds on the model's own first answer, which gives 20 questions per version. Each answer was graded as right or wrong against a fixed answer key, and an answer only counted if the final answer was correct. The grader did not know which version wrote each answer. Answers could be up to 4096 tokens long with randomness turned off. Everything was run on an NVIDIA RTX 5060 with 8 GB of memory using Ollama 0.40.21, and all five versions ran fully on the GPU. The grading is a first pass done with AI help and is still being reviewed by Andrew.
+
+![Math accuracy by version](andy-math/math/figures/accuracy_by_model.png)
+
+| Version | File size | Correct out of 20 | Accuracy | First question | Follow-up question | Both right (out of 10) | Change from FP16 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| FP16 | 6.2 GB | 18 | 90% | 10/10 | 8/10 | 8 | Baseline |
+| Q8_0 | 3.3 GB | 14 | 70% | 9/10 | 5/10 | 5 | −20 points |
+| Q6_K | 2.5 GB | 14 | 70% | 10/10 | 4/10 | 4 | −20 points |
+| Q4_K_M | 1.9 GB | 14 | 70% | 8/10 | 6/10 | 5 | −20 points |
+| Q2_K | 1.3 GB | 0 | 0% | 0/10 | 0/10 | 0 | −90 points |
+
+Across all five versions, 60 out of 100 answers were correct.
+
+![First question compared to follow-up question](andy-math/math/figures/turn_accuracy.png)
+
+**Compared to FP16 question by question**
+
+| Version | Both right | Only FP16 right | Only this version right | Both wrong |
+| --- | --- | --- | --- | --- |
+| Q8_0 | 14 | 4 | 0 | 2 |
+| Q6_K | 14 | 4 | 0 | 2 |
+| Q4_K_M | 14 | 4 | 0 | 2 |
+| Q2_K | 0 | 18 | 0 | 2 |
+
+![Paired results compared to FP16](andy-math/math/figures/paired_fp16.png)
+
+**How the follow-up depended on the first answer**
+
+| Version | First right, follow-up right | First right, follow-up wrong | First wrong, follow-up right | Both wrong |
+| --- | --- | --- | --- | --- |
+| FP16 | 8 | 2 | 0 | 0 |
+| Q8_0 | 5 | 4 | 0 | 1 |
+| Q6_K | 4 | 6 | 0 | 0 |
+| Q4_K_M | 5 | 3 | 1 | 1 |
+| Q2_K | 0 | 0 | 0 | 10 |
+
+**Types of mistakes (wrong answers only)**
+
+| Version | Arithmetic | Algebra or logic | Carried over from first answer | Incomplete | Unclear question |
+| --- | --- | --- | --- | --- | --- |
+| FP16 | 1 | 0 | 1 | 0 | 0 |
+| Q8_0 | 1 | 4 | 1 | 0 | 0 |
+| Q6_K | 1 | 4 | 0 | 0 | 1 |
+| Q4_K_M | 2 | 3 | 0 | 0 | 1 |
+| Q2_K | 0 | 0 | 0 | 20 | 0 |
+
+**Where the mistakes happened**
+
+- **Question 111 follow-up (circle around a triangle)** FP16 got 5π. Q8, Q6, and Q4 all got 5π/2 because they used the wrong radius, and Q2 was stopped.
+- **Question 115 follow-up (bus fare)** No working version got the answer key's $100. Q4 and Q6 answered $50, and FP16 and Q8 answered $76.
+- **Question 117 follow-up (counting whole numbers)** Every working version found the right range of −15 < x < −5 but counted 4 or 5 numbers instead of 9.
+- **Question 114 follow-up (dice)** FP16 answered 1, while Q8 gave 17/18, Q6 gave 5/6, and Q4 gave 1/4.
+- **Question 113 follow-up (probability)** FP16 and Q4 answered 0, while Q8 gave 19/45 and Q6 gave 23%.
+- **Other single mistakes** Q8 missed question 114's first part (17/18 instead of 35/36), Q4 missed question 115's first part (25 instead of 38), Q6 left question 116's follow-up unfinished, and Q4 missed question 120's first part (6 instead of 0).
+
+![Each version's result on every question](andy-math/math/figures/correctness_heatmap.png)
+
+**How the answers ended**
+
+| Version | Finished normally | Hit the length limit | Stopped for repeating | Average length (tokens) | Longest (tokens) |
+| --- | --- | --- | --- | --- | --- |
+| FP16 | 20 | 0 | 0 | 361 | 1,163 |
+| Q8_0 | 20 | 0 | 0 | 399 | 1,182 |
+| Q6_K | 20 | 0 | 0 | 357 | 955 |
+| Q4_K_M | 20 | 0 | 0 | 321 | 646 |
+| Q2_K | 0 | 0 | 20 | 0 | 0 |
+
+![Accuracy compared to file size](andy-math/math/figures/accuracy_vs_size.png)
+
+The code, questions, answer key, raw answers, and grading sheets are kept in [andy-math/](andy-math/).
 
 ### 4.2 Code correctness
 
@@ -160,7 +230,13 @@ Pending.
 
 ### 5.1 Math
 
-Pending.
+FP16 was the most accurate version, and none of the shrunken versions beat it on any question. Accuracy never went up as the model got smaller, but it also did not drop step by step. Q8, Q6, and Q4 tied at 14 out of 20, and each one missed the same 4 questions that FP16 got right. With only 20 questions, one question is worth 5 points, so this test cannot tell Q8, Q6, and Q4 apart. Because they tie, Q4 is the most attractive of the three since it is about 3 times smaller than FP16 and almost 2 times smaller than Q8.
+
+Follow-up questions were harder for every version. Q6 got all 10 first questions right but missed 6 of the follow-ups. Not every follow-up miss came from a wrong first answer though. FP16 missed two follow-ups after getting the first part right, and Q4 got one follow-up right after getting the first part wrong. So the drop is not only caused by mistakes carrying over.
+
+The bus fare follow-up (question 115) can be read two ways. The answer key says $100, which counts everyone who got on the bus, but $50 is also a reasonable answer if you only count the riders going to the third stop. If $50 were accepted, Q6 and Q4 would each rise to 15 out of 20, Q8 would stay at 14, and FP16 would stay first at 18. That would break the three-way tie.
+
+An early test that only allowed 1024 tokens cut off some long answers, including FP16's answer to question 111. Raising the limit to 4096 let FP16 finish and get it right, while Q8, Q6, and Q4 finished but still got it wrong. Q2 never gave a usable answer, since Ollama stopped all 20 of its answers because it kept repeating digits and symbols. This matches the broken Q2 file seen in the coding and speed tests.
 
 ### 5.2 Code
 
@@ -186,7 +262,7 @@ Pending.
 
 ### Per-experiment limitations
 
-- **Math** Pending.
+- **Math** There were only 10 conversations and 20 questions per version, and the two questions in each conversation depend on each other. One question changes the score by 5 points, so no significance test was run. The grading is still a first pass done with AI help by one grader. The scoring is a simple right or wrong check and not the official MT-Bench score. The bus fare question has two reasonable answers. MT-Bench is public, so Qwen may have seen these questions in training. Everything was run on one computer.
 - **Code** Each model only got one try per problem, so each score could be off by about 7 points. Qwen may have seen these problems during training. The code is pulled out of each answer automatically, the Q2 file is most likely broken, the versions use slightly different shrinking methods, and everything was run on one laptop.
 - **Speed** **Q4 offered the best combination of speed and completion on this machine.** That conclusion applies to warm, single-request inference with Qwen2.5-3B-Instruct, Ollama 0.40.22 and a 256-token output limit. Timing excludes failed attempts and recovery. A different GPU, model conversion, runtime or output length could change the ranking. The experiment cannot isolate the cause of Q2’s failures. The team’s overall recommendation also depends on Andrew’s math accuracy, Kevin’s code correctness and Elizabeth’s resource measurements.
 - **Resources** Pending.
