@@ -108,7 +108,7 @@ Software validation:
 python -m unittest discover -s experiments/speed -p "test_*.py" -v
 ```
 
-These tests use synthetic responses to validate software behavior, not to measure model performance. The other experiment folders still contain plans awaiting their owners' implementations.
+These tests use synthetic responses to validate software behavior, not to measure model performance.
 
 ## 4. Results
 
@@ -222,7 +222,25 @@ Timing uses 135 responses per version. Completion includes every scheduled reque
 
 ### 4.4 RAM, GPU memory, and storage
 
-Pending.
+Each version was loaded at five context lengths (2,048 to 32,768 tokens) and answered 8 MT-Bench prompts, one per category, with the speed test's settings. Each version and context length was measured 3 times, for 75 loads in total. GPU memory is the whole card's use minus the reading just before loading, and RAM is the memory used by Ollama's model process. Everything was run on one laptop with an RTX 5070 Ti Laptop GPU (12 GB) and 32 GB of RAM using Ollama 0.40.22, and every load ran fully on the GPU. Sizes are in GB (10⁹ bytes).
+
+![Weight file size per version](results/memory/full-20261214T162221Z/analysis/storage.png)
+
+| Version | Weight file (GB) | Share of FP16 | Bits per weight | GPU memory at 2,048 tokens (GB) | GPU memory at 32,768 tokens (GB) | RAM at 2,048 tokens (GB) |
+| --- | --- | --- | --- | --- | --- | --- |
+| FP16 | 6.178 | 100% | 16.02 | 6.57 | 7.85 | 1.28 |
+| Q8 | 3.285 | 53% | 8.52 | 3.63 | 4.92 | 0.90 |
+| Q6 | 2.538 | 41% | 6.58 | 2.89 | 4.17 | 0.82 |
+| Q4 | 1.930 | 31% | 5.00 | 2.28 | 3.56 | 0.84 |
+| Q2 | 1.275 | 21% | 3.30 | 1.63 | 2.91 | 0.84 |
+
+GPU memory and RAM are the highest reading from loading through answering. The GPU numbers were identical in all three rounds, and RAM changed by less than 0.01 GB between rounds. All five weight files together take 15.21 GB.
+
+![GPU memory by context length](results/memory/full-20261214T162221Z/analysis/context_scaling.png)
+
+Going from 2,048 to 32,768 tokens added 1.28 GB of GPU memory to every version, and RAM grew by about 0.08 GB.
+
+[Full analysis](experiments/memory/README.md) · [Report](results/memory/full-20261214T162221Z/analysis/report.md) · [Summary table](results/memory/full-20261214T162221Z/analysis/summary.csv) · [Ollama memory log](results/memory/full-20261214T162221Z/ollama_memory_log.txt)
 
 ## 5. Discussion
 
@@ -250,7 +268,15 @@ Excluding those 35 prompts changed the mix of tasks, especially coding and extra
 
 ### 5.4 Resources
 
-Pending.
+The biggest saving is FP16 → Q8, which cuts about 2.9 GB of both disk and GPU memory. Each step after that saves only 0.6–0.75 GB. The quantized versions are all above the number in their names, Q2 the most (3.30 bits per weight instead of 2), because the files store scaling numbers alongside the weights and keep some weights at higher precision.
+
+At 2,048 tokens, every version needs about 0.35 GB more GPU memory than its file size (0.39 GB for FP16). Ollama's log lists what it reserves. For Q4, the model weights take 1.92 GB (about the file size), the KV cache (saved keys and values for every token in the context) 0.08 GB, and working space for the calculations 0.09 GB. The remaining 0.19 GB is not listed in the log.
+
+Longer contexts cost the same 1.28 GB for every version because quantization only shrinks the weights. Ollama stores the KV cache as 16-bit numbers in every version, and the growth matches the log's KV cache and working space to within 0.001 GB. As a result, quantization saves less at longer contexts: Q4 needs 35% of FP16's GPU memory at 2,048 tokens and 45% at 32,768. Ollama reserves this memory when it loads the model, even though the prompts were at most 201 tokens long, so the numbers show what each version reserves for that context.
+
+RAM stays small because every version fit on the GPU. It holds a copy of the word table (which turns word pieces into numbers), a small working space, and Ollama's own program. Q6, Q4, and Q2 all store the word table at 6 bits, so their RAM use is nearly the same.
+
+Memory use does not depend on answer quality. Q2 is the smallest version, but all 120 of its answers in this test were unusable: Ollama stopped 45 for endless repetition, and the other 75 were repeated digits, commas, and blank lines. This matches the broken Q2 file seen in the math, coding, and speed tests.
 
 ### 5.5 Combined trade-offs
 
@@ -263,7 +289,7 @@ Pending.
 - **Math** There were only 10 conversations and 20 questions per version, and the two questions in each conversation depend on each other. One question changes the score by 5 points, so no significance test was run. The grading is still a first pass done with AI help by one grader. The scoring is a simple right or wrong check and not the official MT-Bench score. The bus fare question has two reasonable answers. MT-Bench is public, so Qwen may have seen these questions in training. Everything was run on one computer.
 - **Code** Each model only got one try per problem, so each score could be off by about 7 points. Qwen may have seen these problems during training. The code is pulled out of each answer automatically, the Q2 file is most likely broken, the versions use slightly different shrinking methods, and everything was run on one laptop.
 - **Speed** **Q4 offered the best combination of speed and completion on this machine.** That conclusion applies to warm, single-request inference with Qwen2.5-3B-Instruct, Ollama 0.40.22 and a 256-token output limit. Timing excludes failed attempts and recovery. A different GPU, model conversion, runtime or output length could change the ranking. The experiment cannot isolate the cause of Q2’s failures. The team’s overall recommendation also depends on Andrew’s math accuracy, Kevin’s code correctness and Elizabeth’s resource measurements.
-- **Resources** Pending.
+- **Resources** Everything was measured on one laptop with Ollama 0.40.22 and its default settings, so other hardware, other runtimes, or a lower-precision KV cache could give different numbers. GPU memory is the whole card's use minus a baseline, so other programs add some noise; loads where their use changed by more than 100 MiB would have been set aside, and none were. Readings were taken every 0.1 seconds and can miss shorter spikes. The long-context numbers show what Ollama reserves, not what short prompts fill. A GPU too small for a version, where Ollama splits the model between the GPU and RAM, was not tested.
 
 ### Shared limitations
 

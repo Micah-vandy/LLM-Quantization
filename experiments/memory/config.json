@@ -1,0 +1,12 @@
+{
+  "contexts": [2048, 4096, 8192, 16384, 32768],
+  "rounds": 3,
+  "prompt_limit": 8,
+  "order_seed": 42,
+  "sample_interval_seconds": 0.1,
+  "baseline_seconds": 3,
+  "idle_seconds": 3,
+  "unloaded_seconds": 2,
+  "background_tolerance_mib": 100,
+  "pilot": {"rounds": 1, "contexts": [2048, 32768], "prompt_limit": 2}
+}
