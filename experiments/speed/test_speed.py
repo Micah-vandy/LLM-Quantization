@@ -1,5 +1,6 @@
 """Software tests with synthetic responses; never model-performance evidence."""
 import contextlib
+import csv
 import io
 import json
 import tempfile
@@ -11,6 +12,8 @@ from unittest.mock import patch
 
 import analyze
 import benchmark as bench
+
+REPEAT_ERROR = (500, "prediction aborted, token repeat limit reached")
 
 
 def fixtures():
@@ -65,7 +68,8 @@ def server(zero_duration=False, cpu=False, wrong_digest=False, *, models=None, e
                 if errors and data["options"]["num_predict"] == 256:
                     code = errors(data)
                     if code:
-                        self.reply({"error": "simulated Ollama failure"}, code)
+                        status, detail = code if isinstance(code, tuple) else (code, "simulated Ollama failure")
+                        self.reply({"error": detail}, status)
                         return
                 self.reply({"done": True, "message": {"role": "assistant", "content": "Synthetic test output"},
                     "eval_count": 100, "eval_duration": 0 if zero_duration else (2000000000 if data["model"] == "test:fp16" else 1000000000),
@@ -90,6 +94,48 @@ def server(zero_duration=False, cpu=False, wrong_digest=False, *, models=None, e
 
 
 class SpeedTests(unittest.TestCase):
+    def test_q2_repeat_limits_finish_pilot_and_report_completion(self):
+        models, config, prompts = bench.load_inputs(bench.ROOT / "configs/models.json",
+            bench.ROOT / "configs/benchmark.json", 8, 1)
+        models["conditions"].sort(key=lambda c: c["condition"] != "Q2")
+        failed_prompts = {p["prompt"] for p in prompts if p["question_id"] in (101, 121, 131)}
+
+        def repeat_failure(data):
+            if data["model"] == models["conditions"][0]["ollama_model"] and data["messages"][0]["content"] in failed_prompts:
+                return REPEAT_ERROR
+
+        with tempfile.TemporaryDirectory() as tmp, server(models=models, errors=repeat_failure) as (client, state), \
+                patch.object(bench, "hardware", return_value={}), patch.object(bench, "command", return_value=None), \
+                patch.object(bench.time, "sleep"), contextlib.redirect_stdout(io.StringIO()):
+            path = Path(tmp) / "run"
+            bench.run(client, models, config, prompts, path)
+            meta, rows, used, _, _, complete = analyze.validate_and_group(path, True)
+            self.assertFalse(complete)
+            self.assertEqual((len(rows), len(used), meta["completed_requests"]), (40, 25, 37))
+            self.assertEqual((meta["repeat_limit_failures"], meta["server_errors"]), (3, 6))
+            self.assertEqual([r["request_number"] for r in rows if r.get("failure_kind") == "token_repeat_limit"], [2, 7, 8])
+            self.assertTrue(all(r["question_id"] not in (101, 121, 131) for r in used))
+            self.assertIsNone(state["loaded"])
+            meta["synthetic"] = True
+            bench.write_json(path / "metadata.json", meta)
+            summary = analyze.analyze(path, path / "analysis", True)
+            self.assertEqual([r["prompts"] for r in summary], [5] * 5)
+            with (path / "analysis/completion.csv").open() as stream:
+                counts = list(csv.DictReader(stream))
+            self.assertEqual([float(r["completion_fraction"]) for r in counts], [.625, 1, 1, 1, 1])
+            self.assertEqual(counts[0]["repeat_limit_failures"], "3")
+
+    def test_no_common_prompt_preserves_completion_report(self):
+        with tempfile.TemporaryDirectory() as tmp, server(errors=lambda d: REPEAT_ERROR) as (client, _), \
+                patch.object(bench, "hardware", return_value={}), patch.object(bench, "command", return_value=None), \
+                patch.object(bench.time, "sleep"), contextlib.redirect_stdout(io.StringIO()):
+            path = Path(tmp) / "run"
+            bench.run(client, *fixtures(), path)
+            self.assertEqual(analyze.analyze(path, path / "analysis", True), [])
+            self.assertIn("No paired speed", (path / "analysis/report.md").read_text())
+            self.assertTrue((path / "analysis/completion.csv").exists())
+            self.assertFalse(list((path / "analysis").glob("*.png")))
+
     def test_pilot_request_34_recovers_after_http_500(self):
         models, config, prompts = bench.load_inputs(bench.ROOT / "configs/models.json",
             bench.ROOT / "configs/benchmark.json", 8, 1)

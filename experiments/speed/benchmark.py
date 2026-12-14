@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 METRICS = ["wall_seconds", "tokens_per_second", "output_tokens", "input_tokens",
            "load_ns", "prompt_eval_ns", "generation_ns", "total_ns"]
 CSV_FIELDS = ["condition", "model", "question_id", "category", "repetition",
-              "status", "attempt", *METRICS, "done_reason", "hit_token_limit", "gpu_resident", "error"]
+              "status", "attempt", *METRICS, "done_reason", "hit_token_limit", "gpu_resident", "failure_kind", "error"]
 
 
 def now():
@@ -85,6 +85,8 @@ class OllamaHTTPError(RuntimeError):
     def __init__(self, path, status, detail):
         self.path = path
         self.status = status
+        self.repeat_limit = (path == "/api/chat" and status == 500 and
+                             str(detail).strip().casefold() == "prediction aborted, token repeat limit reached")
         super().__init__(f"Ollama {path} HTTP {status}: {detail}")
 
 
@@ -320,7 +322,7 @@ def run(client, models, config, prompts, output, allow_cpu=False, notes=""):
                 "allow_cpu": allow_cpu, "notes": notes, "selected_prompts": len(prompts),
                 "expected_requests": sum(len(p["question_ids"]) for p in plan),
                 "completed_requests": 0, "failed_requests": 0, "server_errors": 0,
-                "recovered_requests": 0, "max_attempts_per_chat_5xx": 2}
+                "recovered_requests": 0, "repeat_limit_failures": 0, "max_attempts_per_chat_5xx": 2}
     write_json(output / "metadata.json", metadata)
     current = None
     try:
@@ -332,7 +334,7 @@ def run(client, models, config, prompts, output, allow_cpu=False, notes=""):
             condition = by_condition[block["condition"]]
             current = block["model"]
             state = prepare_session(client, block, condition, config, output, allow_cpu)
-            consecutive_failures = 0
+            consecutive_server_failures = 0
             for question_id in block["question_ids"]:
                 prompt = by_id[question_id]
                 number = metadata["completed_requests"] + metadata["failed_requests"] + 1
@@ -340,6 +342,7 @@ def run(client, models, config, prompts, output, allow_cpu=False, notes=""):
                           "question_id": question_id, "category": prompt["category"],
                           "repetition": block["repetition"], "status": "ok", "gpu_resident": state["gpu_resident"]}
                 metadata["current_request"] = {key: record[key] for key in ("condition", "question_id", "repetition", "request_number")}
+                repeat_only = True
                 try:
                     for attempt in (1, 2):
                         record.update(timestamp=now(), attempt=attempt)
@@ -353,22 +356,28 @@ def run(client, models, config, prompts, output, allow_cpu=False, notes=""):
                                 raise
                             elapsed = time.perf_counter() - start
                             metadata["server_errors"] += 1
+                            repeat_only = repeat_only and exc.repeat_limit
                             append_record(output / "server_errors.jsonl", {**record, "status": "error",
+                                "failure_kind": "token_repeat_limit" if exc.repeat_limit else "server_error",
                                 "error": str(exc), "http_status": exc.status, "wall_seconds": elapsed})
                             print(f"Request {number}, {current}, question {question_id}, attempt {attempt}: {exc}", flush=True)
                             if attempt == 2:
-                                record.update(status="error", error=str(exc), wall_seconds=elapsed)
+                                record.update(status="error", error=str(exc), wall_seconds=elapsed,
+                                              failure_kind="token_repeat_limit" if repeat_only else "server_error")
                                 break
                             print("Reloading and warming up before one retry.", flush=True)
                             state = prepare_session(client, block, condition, config, output, allow_cpu, question_id)
                     if record["status"] == "error":
                         append_record(output / "responses.jsonl", record)
                         metadata["failed_requests"] += 1
-                        consecutive_failures += 1
+                        # The repeat guard terminates a generation even when the server is healthy.
+                        metadata["repeat_limit_failures"] += int(repeat_only)
+                        consecutive_server_failures = 0 if repeat_only else consecutive_server_failures + 1
                         write_json(output / "metadata.json", metadata)
-                        if consecutive_failures >= 2:
-                            raise RuntimeError(f"Two consecutive prompts failed twice. Last error: {record['error']}")
-                        print("Both attempts failed. Saving the failure and continuing with the next prompt.", flush=True)
+                        if consecutive_server_failures >= 2:
+                            raise RuntimeError(f"Two consecutive prompts failed twice with server errors. Last error: {record['error']}")
+                        reason = "Token repeat limit on both attempts" if repeat_only else "Both attempts failed"
+                        print(f"[{number}/{metadata['expected_requests']}] {reason}. Failure recorded. Continuing.", flush=True)
                         if question_id != block["question_ids"][-1]:
                             state = prepare_session(client, block, condition, config, output, allow_cpu, question_id)
                         continue
@@ -387,7 +396,7 @@ def run(client, models, config, prompts, output, allow_cpu=False, notes=""):
                     append_record(output / "responses.jsonl", record)
                     raise  # Abort rather than create a silently biased sample.
                 append_record(output / "responses.jsonl", record)
-                consecutive_failures = 0
+                consecutive_server_failures = 0
                 metadata["recovered_requests"] += int(record["attempt"] == 2)
                 metadata["completed_requests"] += 1
                 print(f"[{number}/{metadata['expected_requests']}] {block['condition']} question={question_id} rep={block['repetition']}: {record['tokens_per_second']:.2f} tok/s, {record['wall_seconds']:.2f} s", flush=True)

@@ -9,7 +9,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 import benchmark as bench
 from analyze import analyze
 
-RELEASE = "Windows recovery edition 2"
+RELEASE = "Micah Speed v3"
 
 
 def ensure_models(client, conditions):
@@ -30,7 +30,7 @@ def main():
     client = bench.Ollama()
     inputs = (root / "configs/models.json", root / "configs/benchmark.json")
     models, config, prompts = bench.load_inputs(*inputs)
-    print("Checking local Ollama. First-time downloads can total about 15.2 GB.")
+    print(RELEASE, "- Checking local Ollama. First-time downloads can total about 15.2 GB.")
     ensure_models(client, models["conditions"])
     print("All models verified. Keep the computer plugged in and awake.")
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
@@ -59,13 +59,15 @@ def main():
                     info = json.loads(file.read_text(encoding="utf-8"))
                     lines.append(json.dumps({k: info.get(k) for k in (
                         "current_request", "status", "completed_requests", "failed_requests",
-                        "server_errors", "error", "cleanup_error")}, indent=2))
+                        "server_errors", "repeat_limit_failures", "error", "cleanup_error")}, indent=2))
                 elif file.exists():
                     lines.extend(file.read_text(encoding="utf-8").splitlines()[-4:])
             diagnostic.write_text("\n".join(lines), encoding="utf-8")
             print("Error details saved to", diagnostic)
             raise
         print("Report:", folder / "analysis/report.md")
+        if not summary:
+            print("No common prompts for timing. Saved completion counts only.")
         for row in summary:
             print(f"{row['condition']}: {row['tokens_per_second_mean']:.2f} tokens/s")
         runs.append(folder)
