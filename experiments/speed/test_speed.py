@@ -165,6 +165,20 @@ class SpeedTests(unittest.TestCase):
             self.assertEqual(metadata["completed_requests"], 0)
             self.assertIsNone(state["loaded"])
 
+    def test_allowed_offload_is_recorded_and_labeled(self):
+        with tempfile.TemporaryDirectory() as tmp, server(cpu=True) as (client, state), patch.object(bench, "hardware", return_value={}), contextlib.redirect_stdout(io.StringIO()):
+            output = Path(tmp) / "run"
+            bench.run(client, *fixtures(), output, allow_cpu=True)
+            metadata = json.loads((output / "metadata.json").read_text())
+            self.assertTrue(metadata["allow_cpu"])
+            self.assertEqual(metadata["status"], "completed")
+            metadata["synthetic"] = True
+            bench.write_json(output / "metadata.json", metadata)
+            summary = analyze.analyze(output, output / "analysis")
+            self.assertTrue(all(row["gpu_resident_fraction"] == 0 for row in summary))
+            self.assertIn("some measured requests used CPU/partial offload", (output / "analysis/report.md").read_text())
+            self.assertIsNone(state["loaded"])
+
     def test_invalid_measurement_saved_and_aborts(self):
         with tempfile.TemporaryDirectory() as tmp, server(zero_duration=True) as (client, state), patch.object(bench, "hardware", return_value={}):
             output = Path(tmp) / "run"

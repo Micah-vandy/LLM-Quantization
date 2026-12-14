@@ -71,6 +71,20 @@ The runner verifies that only the expected model is loaded and checks GPU reside
 
 Fresh conversations do not guarantee an empty prefix cache. This is a warm-model workload with the runtime's normal prefix reuse. Input counts and prompt-evaluation times are saved; no cold-prefill claim is made. The code checks reported input length against the context/output budget, but the pilot should also check that inputs are not being truncated by the runtime. Server configuration must be controlled by the operator: ensure one request at a time, stable flash-attention/KV-cache settings, and no other clients. Client environment variables alone cannot prove server settings.
 
+## If FP16 uses CPU offloading on your laptop
+
+You can still compare all five variants as a **practical deployment comparison on this laptop**. The quick runner accepts the same explicit offloading option as the underlying benchmark:
+
+```bat
+git pull --ff-only
+.venv\Scripts\python.exe experiments/speed/run_local.py --allow-cpu
+.venv\Scripts\python.exe experiments/speed/run_local.py --full --allow-cpu
+```
+
+Review the pilot before starting the full run. Already downloaded models do not need downloading again. These commands produce separate `pilot-offload-TIMESTAMP` and `full-offload-TIMESTAMP` directories.
+
+This flag does not force every model onto the CPU or make their placement identical. It permits Ollama's automatic placement, keeps the model-identity and context checks, records placement, and labels partial-offload results in the report. A smaller quantized model fitting on the GPU while FP16 partially runs on the CPU is a useful deployment finding, but its speed difference is **not an isolated effect of numerical precision**. State this limitation in the written discussion and presentation. Do not pool GPU-only and offload runs.
+
 ## Metrics and analysis
 
 Ollama durations are nanoseconds:
