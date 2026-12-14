@@ -294,4 +294,4 @@ Model weights are excluded from Git. Third-party assets retain their own license
 | Micah | Generation speed | Repository organization and setup instructions | Set up the repository and shared prompts, timed 1,200 requests across all five versions, and wrote the speed report, charts, and run instructions ([experiments/speed/](experiments/speed/README.md)) |
 | Elizabeth | RAM, GPU memory, and storage | Sources, licenses, and presentation organization | Measures how much RAM, GPU memory, and storage each of the five versions needs |
 
-The full dated log of who did what is in [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
+This table is also in [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
