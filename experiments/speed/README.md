@@ -1,6 +1,6 @@
 # Generation speed — Micah
 
-**Implementation ready; laptop measurements pending.** The runner, analysis, and software tests are implemented. No real model-speed results have been collected by this code in the cloud workspace. Run the experiment on the laptop whose performance you want to report.
+[Read the speed comparison](../../results/speed/README.md) · [PDF](../../results/speed/Micah-Speed-Report.pdf) · [Reproduce the published figures offline](../../results/speed/README.md#reproduce-the-figures)
 
 ## Question and rationale
 
@@ -146,8 +146,4 @@ Use your virtual environment's Python path as above. All model setup and validat
 
 ## Results, discussion, and presentation
 
-**Real results are pending.** The software tests use explicitly synthetic HTTP responses and are not Qwen performance measurements. The scripts were validated without an NVIDIA GPU or Ollama model inference in the development workspace.
-
-After running on the laptop, inspect the generated report and discuss whether throughput differences are consistent across categories, whether latency tracks output lengths, whether intervals overlap, and whether temperature, power, CPU offloading, or kernel support plausibly explain anomalies. Those mechanisms are hypotheses unless additional measurements establish them. Pair the speed results with the team's accuracy/resource results before recommending a quantization level.
-
-See [Micah's presentation notes](presentation.md) for a three-minute outline. Add the measured results and interpretations before recording.
+The run attempted every scheduled request. Q4 returned 240 of 240 responses, while Q2 returned 135 of 240. The [report](../../results/speed/README.md) separates timing on matched prompts from completion across the full schedule. The [presentation notes](presentation.md) cover the findings, example and limitations.

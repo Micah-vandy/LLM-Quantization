@@ -1,6 +1,12 @@
 # Measured results
 
-No measurements yet. Store small CSV/JSONL results and run metadata here. Use separate run directories; preserve earlier runs.
+## Generation speed · Micah
+
+The [December 14 report](speed/README.md) covers all 1,200 scheduled requests and identifies the subset used for paired timing. See the [PDF](speed/Micah-Speed-Report.pdf), [measurements](speed/measurements.csv), [figures](../figures/README.md) and [reproduction steps](speed/README.md#reproduce-the-figures).
+
+## Adding other experiments
+
+Keep separate run directories and preserve earlier runs.
 
 Each run should identify the experiment, timestamp, Git commit, model source/hash, prompt snapshot/hash, actual generation settings, machine/OS, CPU, GPU and VRAM, RAM, GPU driver, Python packages, Ollama version, and CPU/GPU placement. Record the observed GPU model and VRAM rather than assuming desktop or laptop specifications.
 
