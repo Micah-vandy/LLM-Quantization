@@ -2,7 +2,7 @@
 
 A four-person investigation of how quantization affects **Qwen2.5-3B-Instruct**, running locally through **Ollama and Python**.
 
-**Status:** Project scaffold and prompt data are ready. Experiments have not been implemented or run; there are no measured results yet. Exact model artifacts still need verification.
+**Status:** Micah’s speed benchmark, analysis, and software tests are implemented. All five Ollama registry variants and their published hashes are verified. Real laptop measurements, the remaining experiment implementations, and final results are pending.
 
 **Presentation:** Video link pending. Add the final 10–15-minute recording here before submission.
 
@@ -16,13 +16,13 @@ Quantization represents weights with fewer bits. It reduces weight storage, but 
 
 | Condition | Planned representation | Status |
 | --- | --- | --- |
-| FP16 | 16-bit floating point | Artifact unverified |
-| Q8_0 | 8-bit quantization | Artifact unverified |
-| Q6_K | 6-bit K-quantization | Artifact unverified |
-| Q4_K_M | Mixed quantization using predominantly 4-bit weights | Artifact unverified |
-| Q2_K | 2-bit K-quantization | Artifact unverified |
+| FP16 | 16-bit floating point | Registry tag and hash verified; local run pending |
+| Q8_0 | 8-bit quantization | Registry tag and hash verified; local run pending |
+| Q6_K | 6-bit K-quantization | Registry tag and hash verified; local run pending |
+| Q4_K_M | Mixed quantization using predominantly 4-bit weights | Registry tag and hash verified; local run pending |
+| Q2_K | 2-bit K-quantization | Registry tag and hash verified; local run pending |
 
-These labels describe intended conditions, not verified Ollama tags. Use the same underlying **Qwen/Qwen2.5-3B-Instruct** checkpoint, tokenizer, and chat template. Effective bits per weight include metadata and may differ from the label. Record exact sources, revisions, hashes, and local identifiers in [configs/models.json](configs/models.json). Do not treat `ollama pull qwen2.5:3b` as downloading all five variants.
+Exact Ollama tags, published manifest/model-layer hashes, and source links are recorded in [configs/models.json](configs/models.json). All five are Qwen2.5 3B Instruct variants with matching registry template/system/license layers; the speed runner checks installed digests and model metadata. The upstream checkpoint revision and conversion-tool version are not established by the registry. Effective bits per weight include metadata and may differ from the label. Do not treat `ollama pull qwen2.5:3b` as downloading all five variants.
 
 ## 3. Evaluation
 
@@ -77,7 +77,26 @@ The repository includes [80 first-turn prompts](data/mt_bench_first_turn.jsonl),
 python scripts/prepare_prompts.py
 ```
 
-This command uses Python's standard library and downloads from a fixed FastChat commit. It does not run a model. Each experiment folder contains its implementation plan; benchmark scripts and their run commands must be added by their owners.
+This command uses Python's standard library and downloads from a fixed FastChat commit. It does not run a model.
+
+### Run Micah's speed experiment
+
+Follow the [laptop setup and full protocol](experiments/speed/README.md), then use these commands with your virtual environment's Python:
+
+```bash
+python experiments/speed/run_local.py --pull
+python experiments/speed/run_local.py --full
+```
+
+The first command downloads the five models and runs a 40-request pilot with automatic graphs. Review that pilot before the second command, which runs all 1,200 measured requests and generates tables, four figures, and a Markdown results report in `results/speed/full-TIMESTAMP/analysis/`. Add `--notes` to record laptop power/performance mode. Measurements run on the computer executing the command; these scripts do not remotely access a laptop from a cloud workspace.
+
+Software validation:
+
+```bash
+python -m unittest discover -s experiments/speed -p "test_*.py" -v
+```
+
+These tests use synthetic responses to validate software behavior, not to measure model performance. The other experiment folders still contain plans awaiting their owners' implementations.
 
 ## 4. Results
 

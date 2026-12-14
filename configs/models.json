@@ -1,12 +1,64 @@
 {
   "base_checkpoint": "Qwen/Qwen2.5-3B-Instruct",
   "base_revision": null,
-  "status": "planned_artifacts_not_verified",
+  "status": "registry_manifests_verified_local_inference_pending",
   "conditions": [
-    {"condition": "FP16", "quantization": "F16", "ollama_model": null, "source_url": null, "source_revision": null, "gguf_sha256": null},
-    {"condition": "Q8", "quantization": "Q8_0", "ollama_model": null, "source_url": null, "source_revision": null, "gguf_sha256": null},
-    {"condition": "Q6", "quantization": "Q6_K", "ollama_model": null, "source_url": null, "source_revision": null, "gguf_sha256": null},
-    {"condition": "Q4", "quantization": "Q4_K_M", "ollama_model": null, "source_url": null, "source_revision": null, "gguf_sha256": null},
-    {"condition": "Q2", "quantization": "Q2_K", "ollama_model": null, "source_url": null, "source_revision": null, "gguf_sha256": null}
-  ]
+    {
+      "condition": "FP16",
+      "quantization": "F16",
+      "ollama_model": "qwen2.5:3b-instruct-fp16",
+      "source_url": "https://ollama.com/library/qwen2.5:3b-instruct-fp16",
+      "source_revision": "sha256:de47f806df145a7f39177339d025dfada5e87c294a76f0d46392ce48cd5168a1",
+      "gguf_sha256": "bfa0216b48c79e4518d5c69ee572eaf8b517892a19048b9e7388fb1442165cdb",
+      "expected_digest": "sha256:de47f806df145a7f39177339d025dfada5e87c294a76f0d46392ce48cd5168a1",
+      "model_weight_bytes": 6178317216
+    },
+    {
+      "condition": "Q8",
+      "quantization": "Q8_0",
+      "ollama_model": "qwen2.5:3b-instruct-q8_0",
+      "source_url": "https://ollama.com/library/qwen2.5:3b-instruct-q8_0",
+      "source_revision": "sha256:cd6aa8b25d7af6e11b3d06e0b5f318ab1cd6c9da19813f4bf21a33e1e278ce9a",
+      "gguf_sha256": "4420ccb0f1d9e12811d04ae2a28ec881469305f813c62d86c10e595ef8e0111d",
+      "expected_digest": "sha256:cd6aa8b25d7af6e11b3d06e0b5f318ab1cd6c9da19813f4bf21a33e1e278ce9a",
+      "model_weight_bytes": 3285476256
+    },
+    {
+      "condition": "Q6",
+      "quantization": "Q6_K",
+      "ollama_model": "qwen2.5:3b-instruct-q6_K",
+      "source_url": "https://ollama.com/library/qwen2.5:3b-instruct-q6_K",
+      "source_revision": "sha256:9f78f77287162f019fbdd90878ea6aef49fc34e7f7f0fe19fd0eeb55d49addc6",
+      "gguf_sha256": "f9194686943b0d22614e7c49f985c37b9e3c60833595bd0bee7a70baa69a2990",
+      "expected_digest": "sha256:9f78f77287162f019fbdd90878ea6aef49fc34e7f7f0fe19fd0eeb55d49addc6",
+      "model_weight_bytes": 2538159008
+    },
+    {
+      "condition": "Q4",
+      "quantization": "Q4_K_M",
+      "ollama_model": "qwen2.5:3b-instruct-q4_K_M",
+      "source_url": "https://ollama.com/library/qwen2.5:3b-instruct-q4_K_M",
+      "source_revision": "sha256:357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "gguf_sha256": "5ee4f07cdb9beadbbb293e85803c569b01bd37ed059d2715faa7bb405f31caa6",
+      "expected_digest": "sha256:357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "model_weight_bytes": 1929903008
+    },
+    {
+      "condition": "Q2",
+      "quantization": "Q2_K",
+      "ollama_model": "qwen2.5:3b-instruct-q2_K",
+      "source_url": "https://ollama.com/library/qwen2.5:3b-instruct-q2_K",
+      "source_revision": "sha256:1fe27cd0c26a4a93e541cd9de5b02ff07c7d04ef716db43cd7cb430b6fdd4765",
+      "gguf_sha256": "86d9cc04d69eb4b692a787735411735172107ca2832c352bf7c7ca69b5210d24",
+      "expected_digest": "sha256:1fe27cd0c26a4a93e541cd9de5b02ff07c7d04ef716db43cd7cb430b6fdd4765",
+      "model_weight_bytes": 1274756000
+    }
+  ],
+  "registry_verified_on": "2026-12-14",
+  "provenance_note": "Hashes are published Ollama manifest/model-layer identities. Base checkpoint revision and conversion tool version are not supplied by the registry; base_revision remains null. Local pulls and runtime metadata are verified by the runner.",
+  "shared_registry_layers": {
+    "system": "sha256:66b9ea09bd5b7099cbb4fc820f31b575c0366fa439b08245566692c6784e281e",
+    "template": "sha256:eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175",
+    "license": "sha256:b5c0e5cf74cf51af1ecbc4af597cfcd13fd9925611838884a681070838a14a50"
+  }
 }

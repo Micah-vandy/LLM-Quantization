@@ -1,5 +1,4 @@
-# Initial dependencies; lock the tested environment before final experiments.
+# Shared dependencies; record the tested versions for every run.
 ollama
 pandas
-matplotlib
-psutil
+-r experiments/speed/requirements.txt

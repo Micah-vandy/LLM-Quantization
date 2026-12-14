@@ -1,0 +1,188 @@
+"""Software tests with synthetic responses; never model-performance evidence."""
+import contextlib
+import io
+import json
+import tempfile
+import threading
+import unittest
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from unittest.mock import patch
+
+import analyze
+import benchmark as bench
+
+
+def fixtures():
+    models = {"conditions": [
+        {"condition": "FP16", "ollama_model": "test:fp16", "quantization": "F16", "expected_digest": "sha256:aaa"},
+        {"condition": "Q4", "ollama_model": "test:q4", "quantization": "Q4_K_M", "expected_digest": "sha256:bbb"}]}
+    config = {"repetitions": 2, "warmup_requests_per_model_session": 1, "order_seed": 42,
+              "options": {"num_predict": 256, "num_ctx": 2048, "temperature": 0, "seed": 42}}
+    prompts = [{"question_id": n, "category": "coding" if n == 1 else "math", "prompt": f"Question {n}"} for n in range(1, 4)]
+    return models, config, prompts
+
+
+@contextlib.contextmanager
+def server(zero_duration=False, cpu=False, wrong_digest=False):
+    models, _, _ = fixtures()
+    mapping = {m["ollama_model"]: m for m in models["conditions"]}
+    state = {"loaded": None, "chats": [], "unloads": 0}
+
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+        def reply(self, value):
+            raw = json.dumps(value).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(raw)))
+            self.end_headers()
+            self.wfile.write(raw)
+
+        def do_GET(self):
+            if self.path == "/api/version":
+                self.reply({"version": "synthetic-test-server"})
+            elif self.path == "/api/tags":
+                self.reply({"models": [{"name": n, "digest": "WRONG" if wrong_digest else c["expected_digest"]} for n, c in mapping.items()]})
+            elif self.path == "/api/ps":
+                name = state["loaded"]
+                self.reply({"models": [] if name is None else [{"name": name, "digest": mapping[name]["expected_digest"],
+                    "size": 1000, "size_vram": 0 if cpu else 1000, "context_length": 2048}]})
+            else:
+                self.send_error(404)
+
+        def do_POST(self):
+            data = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            if self.path == "/api/show":
+                self.reply({"template": "shared template", "system": "shared system", "parameters": "",
+                    "details": {"family": "qwen2", "quantization_level": mapping[data["model"]]["quantization"], "parameter_size": "3.1B"},
+                    "model_info": {"general.parameter_count": 3000000000}})
+            elif self.path == "/api/chat":
+                state["loaded"] = data["model"]
+                state["chats"].append(data)
+                self.reply({"done": True, "message": {"role": "assistant", "content": "Synthetic test output"},
+                    "eval_count": 100, "eval_duration": 0 if zero_duration else (2000000000 if data["model"] == "test:fp16" else 1000000000),
+                    "prompt_eval_count": 20, "load_duration": 1000, "prompt_eval_duration": 1000000,
+                    "total_duration": 2100000000, "done_reason": "stop"})
+            elif self.path == "/api/generate":
+                state["loaded"] = None
+                state["unloads"] += 1
+                self.reply({"done": True})
+            else:
+                self.send_error(404)
+
+    http = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    thread = threading.Thread(target=http.serve_forever, daemon=True)
+    thread.start()
+    try:
+        yield bench.Ollama(f"http://127.0.0.1:{http.server_port}"), state
+    finally:
+        http.shutdown()
+        http.server_close()
+        thread.join()
+
+
+class SpeedTests(unittest.TestCase):
+    def run_fixture(self, path):
+        models, config, prompts = fixtures()
+        with server() as (client, state), patch.object(bench, "hardware", return_value={"fixture": True}), contextlib.redirect_stdout(io.StringIO()):
+            bench.run(client, models, config, prompts, path)
+        metadata = json.loads((path / "metadata.json").read_text())
+        metadata["synthetic"] = True
+        bench.write_json(path / "metadata.json", metadata)
+        return state
+
+    def test_nanoseconds_and_cap(self):
+        response = {"done": True, "eval_count": 256, "eval_duration": 2000000000,
+                    "prompt_eval_count": 50, "load_duration": 0, "prompt_eval_duration": 100,
+                    "total_duration": 2100000000, "done_reason": "length"}
+        result = bench.response_metrics(response, 2.5, 256, 2048)
+        self.assertEqual(result["tokens_per_second"], 128)
+        self.assertEqual(result["wall_seconds"], 2.5)
+        self.assertTrue(result["hit_token_limit"])
+        for bad in (0, -1, float("nan")):
+            with self.assertRaises(ValueError):
+                bench.response_metrics({**response, "eval_duration": bad}, 2.5, 256, 2048)
+        with self.assertRaises(ValueError):
+            bench.response_metrics({**response, "prompt_eval_count": 2000}, 2.5, 256, 2048)
+
+    def test_schedule_and_prompt_order(self):
+        models, config, prompts = fixtures()
+        plan = bench.make_plan(models["conditions"], prompts, 2, 42)
+        self.assertEqual([b["condition"] for b in plan], ["FP16", "Q4", "Q4", "FP16"])
+        self.assertEqual(plan[0]["question_ids"], plan[1]["question_ids"])
+        self.assertEqual(plan[2]["question_ids"], plan[3]["question_ids"])
+        self.assertEqual(len({(b["condition"], q, b["repetition"]) for b in plan for q in b["question_ids"]}), 12)
+
+    def test_full_http_workflow_and_analysis(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "run"
+            state = self.run_fixture(path)
+            rows = [json.loads(s) for s in (path / "responses.jsonl").read_text().splitlines()]
+            self.assertEqual(len(rows), 12)
+            self.assertEqual(len(state["chats"]), 16)  # Four excluded warm-ups.
+            self.assertTrue(all(len(c["messages"]) == 1 and c["stream"] is False for c in state["chats"]))
+            self.assertIsNone(state["loaded"])
+            self.assertEqual(state["unloads"], 4)
+            summary = analyze.analyze(path, path / "analysis")
+            self.assertEqual(summary[0]["tokens_per_second_mean"], 50)
+            self.assertEqual(summary[1]["tokens_per_second_mean"], 100)
+            self.assertEqual(summary[0]["prompts"], 3)
+            self.assertEqual(len(list((path / "analysis").glob("*.png"))), 4)
+            self.assertIn("SYNTHETIC TEST DATA", (path / "analysis/report.md").read_text())
+            with self.assertRaises(FileExistsError):
+                analyze.analyze(path, path / "analysis")
+
+    def test_bad_digest_is_rejected(self):
+        with server(wrong_digest=True) as (client, _), self.assertRaisesRegex(ValueError, "Digest mismatch"):
+            bench.preflight(client, fixtures()[0]["conditions"])
+
+    def test_partial_offload_stops_before_measurement(self):
+        with tempfile.TemporaryDirectory() as tmp, server(cpu=True) as (client, state), patch.object(bench, "hardware", return_value={}):
+            output = Path(tmp) / "run"
+            with self.assertRaisesRegex(RuntimeError, "not fully GPU-resident"):
+                bench.run(client, *fixtures(), output)
+            metadata = json.loads((output / "metadata.json").read_text())
+            self.assertEqual(metadata["status"], "failed")
+            self.assertEqual(metadata["completed_requests"], 0)
+            self.assertIsNone(state["loaded"])
+
+    def test_invalid_measurement_saved_and_aborts(self):
+        with tempfile.TemporaryDirectory() as tmp, server(zero_duration=True) as (client, state), patch.object(bench, "hardware", return_value={}):
+            output = Path(tmp) / "run"
+            with self.assertRaises(ValueError):
+                bench.run(client, *fixtures(), output)
+            rows = [json.loads(s) for s in (output / "responses.jsonl").read_text().splitlines()]
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0]["status"], "error")
+            self.assertIn("response", rows[0])
+            self.assertIsNone(state["loaded"])
+
+    def test_partial_analysis_uses_common_complete_prompts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "run"
+            self.run_fixture(output)
+            lines = (output / "responses.jsonl").read_text().splitlines()
+            removed = json.loads(lines.pop())
+            (output / "responses.jsonl").write_text("\n".join(lines) + "\n")
+            with self.assertRaisesRegex(ValueError, "incomplete"):
+                analyze.validate_and_group(output)
+            _, _, used, means, _, complete = analyze.validate_and_group(output, True)
+            self.assertFalse(complete)
+            self.assertEqual(len(means), 4)  # Two common prompts, two conditions.
+            self.assertNotIn(removed["question_id"], {r["question_id"] for r in used})
+
+    def test_duplicate_measurements_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "run"
+            self.run_fixture(output)
+            first = json.loads((output / "responses.jsonl").read_text().splitlines()[0])
+            bench.append_record(output / "responses.jsonl", first)
+            with self.assertRaisesRegex(ValueError, "duplicate"):
+                analyze.validate_and_group(output, True)
+
+
+if __name__ == "__main__":
+    unittest.main()

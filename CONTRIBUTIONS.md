@@ -17,4 +17,4 @@ Record actual work here; planned ownership is not evidence of completed contribu
 
 | Date | Contributor | Completed work | Commit or pull request |
 | --- | --- | --- | --- |
-
+| 2026-12-14 | Micah’s section (Codex-assisted implementation) | Implemented local speed runner, model checks, analysis/plots, software tests, laptop instructions, and presentation outline. Laptop measurement and result interpretation remain pending. | [Speed experiment](experiments/speed/README.md) |
