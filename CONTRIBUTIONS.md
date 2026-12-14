@@ -17,9 +17,8 @@ Record actual work here; planned ownership is not evidence of completed contribu
 
 | Date | Contributor | Completed work | Commit or pull request |
 | --- | --- | --- | --- |
-
-
-### Kevin
-- Built the HumanEval code testing pipeline in `experiments/coding/`. It downloads the problems, has each model write its answers through Ollama, runs the code against the tests in a contained process, and scores and graphs the results with confidence intervals, failure types, and a comparison against FP16. I checked that it works by running the official correct answers, which all passed 164 out of 164.
-- Wrote `docs/quantization-theory.md`, which covers quantization theory, the GGUF formats, and the technical citations.
-- Ran the full HumanEval experiment across all 164 problems for each of the five versions. I found that Ollama's `qwen2.5:3b-instruct-q2_K` file only outputs garbage and confirmed that Qwen's official Q2_K file works. I also wrote the coding results and discussion and the quantization background in the main README, and split the README's Results, Discussion, and Limitations into a section for each person.
+| 2026-12-14 | Micah’s section (Codex-assisted implementation) | Implemented local speed runner, model checks, analysis/plots, software tests, laptop instructions, and presentation outline. | [Speed experiment](experiments/speed/README.md) |
+| 2026-12-14 | Micah (@Micah-vandy) | Ran the GPU benchmark locally and supplied the full results. With Codex assistance, analyzed completion and paired timings, checked the 80-prompt comparison, prepared the figures and report, and documented reproduction. | [Report and data](results/speed/README.md) · [Analysis code](experiments/speed/reproduce.py) |
+| 2026-12-13 | Kevin | Built the HumanEval code testing pipeline in `experiments/coding/`. It downloads the problems, has each model write its answers through Ollama, runs the code against the tests in a contained process, and scores and graphs the results. I checked that it works by running the official correct answers, which all passed 164 out of 164. | [Coding experiment](experiments/coding/README.md) |
+| 2026-12-13 | Kevin | Wrote the quantization theory section, which covers how quantization works, the GGUF formats, and the technical citations. | [Quantization theory](docs/quantization-theory.md) |
+| 2026-12-13 | Kevin | Ran the full HumanEval experiment across all 164 problems for each of the five versions. I found that Ollama's `qwen2.5:3b-instruct-q2_K` file only outputs garbage and confirmed that Qwen's official Q2_K file works. I also wrote the coding results and discussion and the quantization background in the main README, and split the README's Results, Discussion, and Limitations into a section for each person. | [Coding results](experiments/coding/README.md) |

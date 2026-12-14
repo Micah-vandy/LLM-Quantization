@@ -1,0 +1,6 @@
+model,scheduled,returned,failed,completion_pct,no_adjacent_ASCII_letters
+FP16,240,240,0,100.0,3
+Q8,240,240,0,100.0,3
+Q6,240,240,0,100.0,3
+Q4,240,240,0,100.0,3
+Q2,240,135,105,56.25,135

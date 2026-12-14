@@ -4,7 +4,7 @@
 
 - Intended checkpoint: [Qwen/Qwen2.5-3B-Instruct](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct).
 - [Model license](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/blob/main/LICENSE): the model card identifies **qwen-research**, not Apache-2.0. Read the actual terms for the intended use and preserve applicable notices.
-- Exact checkpoint revision and GGUF/Ollama artifacts: pending verification; enter them in configs/models.json.
+- Exact upstream checkpoint revision and conversion-tool version remain unverified. Five Ollama registry tags and published manifest/model-layer hashes were verified on 2026-12-14 and are recorded in configs/models.json. Runtime verification compares installed digests, quantization levels, family, parameter count, template, and system prompt before timing.
 - Background: [Qwen2.5 Technical Report](https://arxiv.org/abs/2412.15115).
 
 ## Prompt data
@@ -28,3 +28,12 @@
 ## Project licensing
 
 The team has not chosen a license for original code. Third-party model and dataset terms are separate from any license the team later selects. Do not upload model weights to this repository.
+
+## Speed implementation sources
+
+- [Ollama Qwen2.5 tags](https://ollama.com/library/qwen2.5/tags): verified `3b-instruct-fp16`, `3b-instruct-q8_0`, `3b-instruct-q6_K`, `3b-instruct-q4_K_M`, and `3b-instruct-q2_K`.
+- Registry manifest pattern: `https://registry.ollama.ai/v2/library/qwen2.5/manifests/TAG`. The exact per-condition digest and model-layer digest are pinned in configs/models.json. Matching system/template/license layer hashes establish those shared components, but do not independently verify the publisher's weight-conversion process.
+- [Ollama API](https://docs.ollama.com/api): the implementation uses `/api/chat`, `/api/show`, `/api/tags`, `/api/ps`, `/api/version`, and `/api/generate` for unloading. Generation rate uses `eval_count / (eval_duration / 1e9)`; end-to-end latency is timed separately.
+- [Python monotonic performance counter](https://docs.python.org/3/library/time.html#time.perf_counter): local elapsed request timing.
+
+The 3B model weight layers total about 15.2 GB. Published file sizes and software-test fixture values are not measured laptop performance or inference memory usage.
