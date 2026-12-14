@@ -1,0 +1,164 @@
+{"condition": "Q4", "task_id": "HumanEval/0", "output_tokens": 235, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/1", "output_tokens": 344, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError"}
+{"condition": "Q4", "task_id": "HumanEval/2", "output_tokens": 91, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/3", "output_tokens": 195, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/4", "output_tokens": 191, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/5", "output_tokens": 220, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError"}
+{"condition": "Q4", "task_id": "HumanEval/6", "output_tokens": 161, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/7", "output_tokens": 194, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/8", "output_tokens": 204, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/9", "output_tokens": 142, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/10", "output_tokens": 237, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError"}
+{"condition": "Q4", "task_id": "HumanEval/11", "output_tokens": 158, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/12", "output_tokens": 156, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/13", "output_tokens": 90, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/14", "output_tokens": 77, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/15", "output_tokens": 84, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/16", "output_tokens": 76, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/17", "output_tokens": 290, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError"}
+{"condition": "Q4", "task_id": "HumanEval/18", "output_tokens": 214, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError"}
+{"condition": "Q4", "task_id": "HumanEval/19", "output_tokens": 288, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/20", "output_tokens": 260, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/21", "output_tokens": 225, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/22", "output_tokens": 117, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/23", "output_tokens": 47, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/24", "output_tokens": 85, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/25", "output_tokens": 303, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/26", "output_tokens": 187, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/27", "output_tokens": 53, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/28", "output_tokens": 96, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/29", "output_tokens": 216, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/30", "output_tokens": 180, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/31", "output_tokens": 208, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/32", "output_tokens": 512, "truncated": true, "extraction": "unterminated_fence", "result": "runtime_error", "detail": "NameError: name 'a' is not defined"}
+{"condition": "Q4", "task_id": "HumanEval/33", "output_tokens": 274, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/34", "output_tokens": 82, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/35", "output_tokens": 91, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/36", "output_tokens": 158, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError"}
+{"condition": "Q4", "task_id": "HumanEval/37", "output_tokens": 196, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/38", "output_tokens": 267, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError"}
+{"condition": "Q4", "task_id": "HumanEval/39", "output_tokens": 254, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/40", "output_tokens": 301, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/41", "output_tokens": 191, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError"}
+{"condition": "Q4", "task_id": "HumanEval/42", "output_tokens": 124, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/43", "output_tokens": 152, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/44", "output_tokens": 231, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/45", "output_tokens": 98, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/46", "output_tokens": 175, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/47", "output_tokens": 143, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/48", "output_tokens": 81, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/49", "output_tokens": 133, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/50", "output_tokens": 123, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/51", "output_tokens": 200, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/52", "output_tokens": 97, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/53", "output_tokens": 62, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/54", "output_tokens": 101, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError"}
+{"condition": "Q4", "task_id": "HumanEval/55", "output_tokens": 156, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/56", "output_tokens": 223, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/57", "output_tokens": 146, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/58", "output_tokens": 232, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/59", "output_tokens": 109, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/60", "output_tokens": 120, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/61", "output_tokens": 215, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/62", "output_tokens": 127, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/63", "output_tokens": 286, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/64", "output_tokens": 207, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError: Test 2"}
+{"condition": "Q4", "task_id": "HumanEval/65", "output_tokens": 238, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError"}
+{"condition": "Q4", "task_id": "HumanEval/66", "output_tokens": 185, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/67", "output_tokens": 134, "truncated": false, "extraction": "fenced", "result": "runtime_error", "detail": "ValueError: invalid literal for int() with base 10: 'apples'"}
+{"condition": "Q4", "task_id": "HumanEval/68", "output_tokens": 433, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/69", "output_tokens": 291, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError"}
+{"condition": "Q4", "task_id": "HumanEval/70", "output_tokens": 268, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/71", "output_tokens": 284, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/72", "output_tokens": 192, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/73", "output_tokens": 161, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/74", "output_tokens": 144, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/75", "output_tokens": 284, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError"}
+{"condition": "Q4", "task_id": "HumanEval/76", "output_tokens": 203, "truncated": false, "extraction": "fenced", "result": "runtime_error", "detail": "NameError: name 'math' is not defined. Did you forget to import 'math'?"}
+{"condition": "Q4", "task_id": "HumanEval/77", "output_tokens": 274, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError: First test error: False"}
+{"condition": "Q4", "task_id": "HumanEval/78", "output_tokens": 86, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/79", "output_tokens": 193, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError"}
+{"condition": "Q4", "task_id": "HumanEval/80", "output_tokens": 227, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError: aabb"}
+{"condition": "Q4", "task_id": "HumanEval/81", "output_tokens": 512, "truncated": true, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError"}
+{"condition": "Q4", "task_id": "HumanEval/82", "output_tokens": 224, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/83", "output_tokens": 187, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError"}
+{"condition": "Q4", "task_id": "HumanEval/84", "output_tokens": 226, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError: Error"}
+{"condition": "Q4", "task_id": "HumanEval/85", "output_tokens": 118, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/86", "output_tokens": 223, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/87", "output_tokens": 200, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/88", "output_tokens": 512, "truncated": true, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/89", "output_tokens": 244, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/90", "output_tokens": 223, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/91", "output_tokens": 255, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError: Test 2"}
+{"condition": "Q4", "task_id": "HumanEval/92", "output_tokens": 252, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/93", "output_tokens": 282, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError: This prints if this assert fails 1 (good for debugging!)"}
+{"condition": "Q4", "task_id": "HumanEval/94", "output_tokens": 176, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/95", "output_tokens": 162, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/96", "output_tokens": 123, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/97", "output_tokens": 167, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/98", "output_tokens": 163, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/99", "output_tokens": 303, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError: Test 2"}
+{"condition": "Q4", "task_id": "HumanEval/100", "output_tokens": 235, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError: Test 4"}
+{"condition": "Q4", "task_id": "HumanEval/101", "output_tokens": 176, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/102", "output_tokens": 274, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError"}
+{"condition": "Q4", "task_id": "HumanEval/103", "output_tokens": 375, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError"}
+{"condition": "Q4", "task_id": "HumanEval/104", "output_tokens": 231, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/105", "output_tokens": 196, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/106", "output_tokens": 300, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/107", "output_tokens": 164, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError"}
+{"condition": "Q4", "task_id": "HumanEval/108", "output_tokens": 276, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError"}
+{"condition": "Q4", "task_id": "HumanEval/109", "output_tokens": 215, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError: This prints if this assert fails 1 (good for debugging!)"}
+{"condition": "Q4", "task_id": "HumanEval/110", "output_tokens": 328, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError"}
+{"condition": "Q4", "task_id": "HumanEval/111", "output_tokens": 293, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/112", "output_tokens": 288, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/113", "output_tokens": 121, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError: Test 1"}
+{"condition": "Q4", "task_id": "HumanEval/114", "output_tokens": 195, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/115", "output_tokens": 99, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError: Error"}
+{"condition": "Q4", "task_id": "HumanEval/116", "output_tokens": 243, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError: Test case 1 failed"}
+{"condition": "Q4", "task_id": "HumanEval/117", "output_tokens": 230, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/118", "output_tokens": 305, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError"}
+{"condition": "Q4", "task_id": "HumanEval/119", "output_tokens": 176, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError"}
+{"condition": "Q4", "task_id": "HumanEval/120", "output_tokens": 322, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError"}
+{"condition": "Q4", "task_id": "HumanEval/121", "output_tokens": 121, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/122", "output_tokens": 226, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError"}
+{"condition": "Q4", "task_id": "HumanEval/123", "output_tokens": 387, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/124", "output_tokens": 485, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/125", "output_tokens": 92, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError"}
+{"condition": "Q4", "task_id": "HumanEval/126", "output_tokens": 355, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError: This prints if this assert fails 7 (good for debugging!)"}
+{"condition": "Q4", "task_id": "HumanEval/127", "output_tokens": 264, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/128", "output_tokens": 229, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError"}
+{"condition": "Q4", "task_id": "HumanEval/129", "output_tokens": 277, "truncated": false, "extraction": "fenced", "result": "runtime_error", "detail": "ValueError: not enough values to unpack (expected 3, got 2)"}
+{"condition": "Q4", "task_id": "HumanEval/130", "output_tokens": 422, "truncated": false, "extraction": "fenced", "result": "runtime_error", "detail": "IndexError: list index out of range"}
+{"condition": "Q4", "task_id": "HumanEval/131", "output_tokens": 176, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/132", "output_tokens": 227, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError: This prints if this assert fails 1 (good for debugging!)"}
+{"condition": "Q4", "task_id": "HumanEval/133", "output_tokens": 225, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/134", "output_tokens": 283, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError"}
+{"condition": "Q4", "task_id": "HumanEval/135", "output_tokens": 214, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/136", "output_tokens": 133, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/137", "output_tokens": 202, "truncated": false, "extraction": "fenced", "result": "runtime_error", "detail": "AttributeError: 'int' object has no attribute 'replace'"}
+{"condition": "Q4", "task_id": "HumanEval/138", "output_tokens": 174, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/139", "output_tokens": 185, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/140", "output_tokens": 196, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/141", "output_tokens": 209, "truncated": false, "extraction": "fenced", "result": "runtime_error", "detail": "TypeError: 'bool' object is not iterable"}
+{"condition": "Q4", "task_id": "HumanEval/142", "output_tokens": 261, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError"}
+{"condition": "Q4", "task_id": "HumanEval/143", "output_tokens": 207, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/144", "output_tokens": 270, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/145", "output_tokens": 290, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError"}
+{"condition": "Q4", "task_id": "HumanEval/146", "output_tokens": 153, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/147", "output_tokens": 440, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError"}
+{"condition": "Q4", "task_id": "HumanEval/148", "output_tokens": 223, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/149", "output_tokens": 116, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/150", "output_tokens": 210, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/151", "output_tokens": 286, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/152", "output_tokens": 38, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/153", "output_tokens": 163, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/154", "output_tokens": 243, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError: test #5"}
+{"condition": "Q4", "task_id": "HumanEval/155", "output_tokens": 189, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/156", "output_tokens": 298, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/157", "output_tokens": 260, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/158", "output_tokens": 139, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/159", "output_tokens": 361, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/160", "output_tokens": 351, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError"}
+{"condition": "Q4", "task_id": "HumanEval/161", "output_tokens": 225, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/162", "output_tokens": 119, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q4", "task_id": "HumanEval/163", "output_tokens": 267, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError: Test 1"}

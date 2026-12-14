@@ -1,5 +1,5 @@
 {
-  "status": "implemented_pilot_required",
+  "status": "speed_run_recorded_with_q2_failures",
   "prompt_file": "data/mt_bench_first_turn.jsonl",
   "repetitions": 3,
   "warmup_requests_per_model_session": 1,

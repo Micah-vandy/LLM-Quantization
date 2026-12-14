@@ -1,0 +1,10 @@
+{
+  "source_url": "https://raw.githubusercontent.com/openai/human-eval/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz",
+  "source_revision": "b9453e8f1865df0a0057a1383767caa400acfbcf",
+  "retrieved_at_utc": "2026-12-14T01:29:00.180274+00:00",
+  "gz_sha256": "b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef",
+  "jsonl_sha256": "1d49078ba3e2b196b9344535bef34a43021f038fad9561d6ee7c53450609a6a2",
+  "count": 164,
+  "license": "MIT (see data/humaneval/LICENSE)",
+  "citation": "Chen et al. (2021), Evaluating Large Language Models Trained on Code, arXiv:2107.03374"
+}

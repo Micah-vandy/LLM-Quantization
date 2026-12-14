@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 METRICS = ["wall_seconds", "tokens_per_second", "output_tokens", "input_tokens",
            "load_ns", "prompt_eval_ns", "generation_ns", "total_ns"]
 CSV_FIELDS = ["condition", "model", "question_id", "category", "repetition",
-              "status", *METRICS, "done_reason", "hit_token_limit", "gpu_resident", "error"]
+              "status", "attempt", *METRICS, "done_reason", "hit_token_limit", "gpu_resident", "failure_kind", "error"]
 
 
 def now():
@@ -81,6 +81,15 @@ def hardware():
     }
 
 
+class OllamaHTTPError(RuntimeError):
+    def __init__(self, path, status, detail):
+        self.path = path
+        self.status = status
+        self.repeat_limit = (path == "/api/chat" and status == 500 and
+                             str(detail).strip().casefold() == "prediction aborted, token repeat limit reached")
+        super().__init__(f"Ollama {path} HTTP {status}: {detail}")
+
+
 class Ollama:
     def __init__(self, host="http://localhost:11434", timeout=300):
         parsed = urlsplit(host)
@@ -97,7 +106,17 @@ class Ollama:
         try:
             with urlopen(request, timeout=self.timeout) as response:
                 result = json.load(response)
-        except (HTTPError, URLError, TimeoutError, OSError, ValueError) as exc:
+        except HTTPError as exc:
+            with exc:
+                detail = exc.read(4096).decode("utf-8", errors="replace").strip()
+            try:
+                body = json.loads(detail)
+                if isinstance(body, dict) and body.get("error"):
+                    detail = str(body["error"])
+            except ValueError:
+                pass
+            raise OllamaHTTPError(path, exc.code, detail or exc.reason) from exc
+        except (URLError, TimeoutError, OSError, ValueError) as exc:
             raise RuntimeError(f"Ollama {path}: {exc}. Check that Ollama is running and the models are installed.") from exc
         if not isinstance(result, dict) or result.get("error"):
             raise RuntimeError(f"Ollama {path} returned an error: {result}")
@@ -144,8 +163,11 @@ def load_inputs(models_path, config_path, limit=None, repetitions=None):
         raise ValueError("Output limit must leave room for the prompt in the context")
     path = ROOT / config["prompt_file"]
     raw = path.read_bytes()
-    if config.get("prompt_sha256") != sha256(raw):
+    canonical = raw.replace(b"\r\n", b"\n")
+    if config.get("prompt_sha256") != sha256(canonical):
         raise ValueError("Prompt hash differs from the configured snapshot; review and freeze it before running")
+    config["prompt_file_observed_sha256"] = sha256(raw)
+    config["prompt_checksum_policy"] = "Normalize CRLF record separators to LF; all other bytes must match the pinned snapshot"
     prompts = [json.loads(line) for line in raw.decode("utf-8").splitlines() if line.strip()]
     if len({p["question_id"] for p in prompts}) != len(prompts):
         raise ValueError("Prompt IDs must be unique")
@@ -258,6 +280,34 @@ def export_csv(directory):
         writer.writerows(records)
 
 
+def prepare_session(client, block, condition, config, output, allow_cpu, recovery=None):
+    model = block["model"]
+    session = {"condition": block["condition"], "repetition": block["repetition"],
+               "recovery_after_question": recovery}
+    if recovery is not None:
+        # A crashed runner may already have dropped the model.
+        loaded = client.request("/api/ps").get("models", [])
+        if loaded:
+            if len(loaded) != 1 or digest(loaded[0].get("digest")) != digest(condition["expected_digest"]):
+                raise RuntimeError("Unexpected model in memory during recovery")
+            client.unload(model)
+        time.sleep(2)
+    preflight(client, [condition])
+    for warmup in range(config["warmup_requests_per_model_session"]):
+        options = {**config["options"], "num_predict": min(32, config["options"]["num_predict"])}
+        response = client.chat(model, "Explain briefly why measuring computer performance requires repeated experiments.", options)
+        if response.get("done") is not True:
+            raise RuntimeError("Warm-up did not complete")
+        append_record(output / "warmups.jsonl", {**session, "warmup": warmup + 1, "response": response})
+    state = placement(client, block["condition"], condition["expected_digest"], config["options"]["num_ctx"])
+    telemetry = command(["nvidia-smi", "--query-gpu=temperature.gpu,pstate,utilization.gpu,power.draw", "--format=csv,noheader"])
+    append_record(output / "placement.jsonl", {"timestamp": now(), **session,
+        "nvidia_temperature_c_pstate_utilization_percent_power_w": telemetry, **state})
+    if not state["gpu_resident"] and not allow_cpu:
+        raise RuntimeError(f"{model} is not fully GPU-resident according to Ollama. Choose settings that fit all five models, or explicitly use --allow-cpu and report offloading.")
+    return state
+
+
 def run(client, models, config, prompts, output, allow_cpu=False, notes=""):
     output.mkdir(parents=True, exist_ok=False)
     conditions = models["conditions"]
@@ -271,7 +321,8 @@ def run(client, models, config, prompts, output, allow_cpu=False, notes=""):
                 "models_config": models, "benchmark_config": config, "hardware": hardware(),
                 "allow_cpu": allow_cpu, "notes": notes, "selected_prompts": len(prompts),
                 "expected_requests": sum(len(p["question_ids"]) for p in plan),
-                "completed_requests": 0, "failed_requests": 0}
+                "completed_requests": 0, "failed_requests": 0, "server_errors": 0,
+                "recovered_requests": 0, "repeat_limit_failures": 0, "max_attempts_per_chat_5xx": 2}
     write_json(output / "metadata.json", metadata)
     current = None
     try:
@@ -282,30 +333,54 @@ def run(client, models, config, prompts, output, allow_cpu=False, notes=""):
         for block in plan:
             condition = by_condition[block["condition"]]
             current = block["model"]
-            # Recheck the installed digest at each session to detect replaced tags.
-            preflight(client, [condition])
-            for warmup in range(config["warmup_requests_per_model_session"]):
-                options = {**config["options"], "num_predict": min(32, config["options"]["num_predict"])}
-                response = client.chat(current, "Explain briefly why measuring computer performance requires repeated experiments.", options)
-                if response.get("done") is not True:
-                    raise RuntimeError("Warm-up did not complete")
-                append_record(output / "warmups.jsonl", {"condition": block["condition"],
-                    "repetition": block["repetition"], "warmup": warmup + 1, "response": response})
-            state = placement(client, block["condition"], condition["expected_digest"], config["options"]["num_ctx"])
-            telemetry = command(["nvidia-smi", "--query-gpu=temperature.gpu,pstate,utilization.gpu,power.draw", "--format=csv,noheader"])
-            append_record(output / "placement.jsonl", {"timestamp": now(), "repetition": block["repetition"],
-                "nvidia_temperature_c_pstate_utilization_percent_power_w": telemetry, **state})
-            if not state["gpu_resident"] and not allow_cpu:
-                raise RuntimeError(f"{current} is not fully GPU-resident according to Ollama. Choose settings that fit all five models, or explicitly use --allow-cpu and report offloading.")
+            state = prepare_session(client, block, condition, config, output, allow_cpu)
+            consecutive_server_failures = 0
             for question_id in block["question_ids"]:
                 prompt = by_id[question_id]
-                record = {"timestamp": now(), "condition": block["condition"], "model": current,
+                number = metadata["completed_requests"] + metadata["failed_requests"] + 1
+                record = {"condition": block["condition"], "model": current, "request_number": number,
                           "question_id": question_id, "category": prompt["category"],
                           "repetition": block["repetition"], "status": "ok", "gpu_resident": state["gpu_resident"]}
-                start = time.perf_counter()
+                metadata["current_request"] = {key: record[key] for key in ("condition", "question_id", "repetition", "request_number")}
+                repeat_only = True
                 try:
-                    response = client.chat(current, prompt["prompt"], config["options"])
-                    wall = time.perf_counter() - start
+                    for attempt in (1, 2):
+                        record.update(timestamp=now(), attempt=attempt)
+                        start = time.perf_counter()
+                        try:
+                            response = client.chat(current, prompt["prompt"], config["options"])
+                            wall = time.perf_counter() - start
+                            break
+                        except OllamaHTTPError as exc:
+                            if exc.path != "/api/chat" or not 500 <= exc.status < 600:
+                                raise
+                            elapsed = time.perf_counter() - start
+                            metadata["server_errors"] += 1
+                            repeat_only = repeat_only and exc.repeat_limit
+                            append_record(output / "server_errors.jsonl", {**record, "status": "error",
+                                "failure_kind": "token_repeat_limit" if exc.repeat_limit else "server_error",
+                                "error": str(exc), "http_status": exc.status, "wall_seconds": elapsed})
+                            print(f"Request {number}, {current}, question {question_id}, attempt {attempt}: {exc}", flush=True)
+                            if attempt == 2:
+                                record.update(status="error", error=str(exc), wall_seconds=elapsed,
+                                              failure_kind="token_repeat_limit" if repeat_only else "server_error")
+                                break
+                            print("Reloading and warming up before one retry.", flush=True)
+                            state = prepare_session(client, block, condition, config, output, allow_cpu, question_id)
+                    if record["status"] == "error":
+                        append_record(output / "responses.jsonl", record)
+                        metadata["failed_requests"] += 1
+                        # The repeat guard terminates a generation even when the server is healthy.
+                        metadata["repeat_limit_failures"] += int(repeat_only)
+                        consecutive_server_failures = 0 if repeat_only else consecutive_server_failures + 1
+                        write_json(output / "metadata.json", metadata)
+                        if consecutive_server_failures >= 2:
+                            raise RuntimeError(f"Two consecutive prompts failed twice with server errors. Last error: {record['error']}")
+                        reason = "Token repeat limit on both attempts" if repeat_only else "Both attempts failed"
+                        print(f"[{number}/{metadata['expected_requests']}] {reason}. Failure recorded. Continuing.", flush=True)
+                        if question_id != block["question_ids"][-1]:
+                            state = prepare_session(client, block, condition, config, output, allow_cpu, question_id)
+                        continue
                     record["response"] = response  # Preserve raw output even if validation fails.
                     record.update(response_metrics(response, wall, config["options"]["num_predict"], config["options"]["num_ctx"]))
                     state = placement(client, block["condition"], condition["expected_digest"], config["options"]["num_ctx"])
@@ -313,18 +388,23 @@ def run(client, models, config, prompts, output, allow_cpu=False, notes=""):
                     if not state["gpu_resident"] and not allow_cpu:
                         raise RuntimeError("GPU placement changed during the run")
                 except Exception as exc:
+                    if record["status"] == "error":
+                        raise  # This request was already recorded before session recovery.
                     record.update(status="error", error=str(exc))
                     record.setdefault("wall_seconds", time.perf_counter() - start)
                     metadata["failed_requests"] += 1
                     append_record(output / "responses.jsonl", record)
                     raise  # Abort rather than create a silently biased sample.
                 append_record(output / "responses.jsonl", record)
+                consecutive_server_failures = 0
+                metadata["recovered_requests"] += int(record["attempt"] == 2)
                 metadata["completed_requests"] += 1
-                print(f"[{metadata['completed_requests']}/{metadata['expected_requests']}] {block['condition']} question={question_id} rep={block['repetition']}: {record['tokens_per_second']:.2f} tok/s, {record['wall_seconds']:.2f} s", flush=True)
+                print(f"[{number}/{metadata['expected_requests']}] {block['condition']} question={question_id} rep={block['repetition']}: {record['tokens_per_second']:.2f} tok/s, {record['wall_seconds']:.2f} s", flush=True)
+            metadata.pop("current_request", None)
             client.unload(current)
             current = None
             write_json(output / "metadata.json", metadata)
-        metadata["status"] = "completed"
+        metadata["status"] = "partial" if metadata["failed_requests"] else "completed"
     except KeyboardInterrupt:
         metadata.update(status="interrupted", error="Stopped by user")
         raise

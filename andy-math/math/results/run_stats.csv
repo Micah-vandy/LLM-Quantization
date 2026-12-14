@@ -1,0 +1,6 @@
+model,attempted,missing,status_ok,status_aborted,done_stop,done_length,done_repeat_limit,empty_answers,output_limit,context_limit,completion_mean,completion_median,completion_max,prompt_mean,prompt_median,prompt_max,total_completion_tokens
+qwen2.5:3b-instruct-fp16,20,0,20,0,20,0,0,0,0,0,361.4,305.0,1163,228.65,163.5,491,7228
+qwen2.5:3b-instruct-q8_0,20,0,20,0,20,0,0,0,0,0,398.8,306.0,1182,228.15,163.5,491,7976
+qwen2.5:3b-instruct-q6_K,20,0,20,0,20,0,0,0,0,0,357.05,303.5,955,221.45,165.0,464,7141
+qwen2.5:3b-instruct-q4_K_M,20,0,20,0,20,0,0,0,0,0,321.25,270.5,646,208.25,164.0,496,6425
+qwen2.5:3b-instruct-q2_K,20,0,0,20,0,0,20,20,0,0,0.0,0.0,0,0.0,0.0,0,0

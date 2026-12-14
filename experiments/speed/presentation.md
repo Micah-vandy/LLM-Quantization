@@ -1,33 +1,33 @@
-# Micah's three-minute section
+# Micah’s three-minute speed comparison
 
-**Preparation:** replace the result placeholders only after the laptop run. Use the generated analysis/report.md and figures. Do not present software-test fixtures as measurements.
+## 0:00–0:35 · The question
 
-## 0:00–0:35 — Purpose and method
+If a model generates twice as many tokens per second, do you get your answer in half the time? I tested five versions of Qwen2.5-3B-Instruct on the same RTX 5070 Ti using Ollama and Python. I measured two things separately. One was how quickly the model generated tokens. The other was how long Python waited for the whole response.
 
-“My section asks how quantization changes generation speed on our test laptop. I compare FP16, Q8, Q6, Q4, and Q2 versions of Qwen2.5 3B Instruct. The goal is to understand the speed side of the trade-off; the math and coding experiments evaluate whether the answers remain correct.”
+## 0:35–1:05 · The experiment
 
-Show the GPU/VRAM, laptop power mode, Ollama version, and model identifiers from metadata.json. State the actual hardware rather than previously estimated specifications.
+I used the first question from each of the 80 MT-Bench conversations. Each version saw each question three times, for 1,200 scheduled requests. I ran one request at a time, warmed up each model, rotated model order and kept the output cap at 256 tokens. Ollama reported that each version fit on the GPU.
 
-## 0:35–1:15 — Fair comparison
+## 1:05–1:45 · The faster model
 
-“We use the first turn of all 80 MT-Bench questions, with writing, reasoning, coding, math, and other categories. Each condition receives the same prompts three times, making 1,200 measured requests. We fix the context and output limit, warm up each model, and run only one model at a time. Model order rotates between repetition blocks.”
+Show [generation rate and completion](../../figures/speed/speed-and-completion.png).
 
-Explain any departure from this protocol. If the run is only a pilot or incomplete, state its actual scope. Mention any CPU offloading instead of describing it as GPU-only.
+For the five-way speed comparison, I kept the 45 prompts where every version returned all three responses. I averaged repetitions within a prompt first. The error bars show the variation we estimated by resampling prompts.
 
-## 1:15–2:05 — Main results
+FP16 generated about 115 tokens per second. Q8 and Q6 raised that to 180 and 216. Q4 reached 252, more than twice the baseline. But the average wait fell by about a quarter, from 3.99 to 2.93 seconds. The client also spent time outside generation.
 
-Show throughput.png. “The mean throughput was [measured values]. The per-prompt comparison against FP16 gave [ratios from paired_speedup.csv]. The error bars summarize variation across prompts after averaging repeated runs.”
+## 1:45–2:25 · The fastest token rate
 
-Show latency.png together with output_lengths.png. Explain whether the latency ranking matches the throughput ranking. Mention the token-cap rate, because a shorter/truncated answer changes total response time.
+Show [the email example](../../results/speed/README.md#what-q2-returned-on-an-email-task).
 
-## 2:05–2:40 — Discussion and limitations
+Q2 reached 283 tokens per second. That sounds appealing until you look at what came back. On a request for a short professional email, Q4 wrote an email in about two and a half seconds. Q2 spent three seconds producing a string of digits.
 
-Use by_category.png to discuss one concrete observation or failure example. Explain that reduced weight traffic can help speed, but dequantization kernels, thermal behavior, and offloading also matter. The experiment measures outcomes, not the independent causal effect of each mechanism.
+Q2 returned only 135 of 240 responses. The same 35 prompts hit Ollama’s repeat limit in every repetition, even after a retry. Every Q2 response that did come back reached the output cap. Counting a response tells us very little about whether it answered the question.
 
-“One laptop, one model family, bounded responses, and first-turn prompts limit what we can generalize. Three repetitions do not completely balance model order, and benchmark familiarity may affect generated content.”
+## 2:25–3:00 · Checking the result
 
-## 2:40–3:00 — Connection to the group conclusion
+Show [time saved on all 80 prompts](../../figures/speed/latency-savings.png).
 
-“Speed alone does not determine the best model. We combine these measurements with Andrew's math accuracy, Kevin's code correctness, and Elizabeth's memory/storage results to identify a useful compromise for the intended workload.”
+I checked whether excluding those 35 prompts changed the conclusion. Among the four versions with complete coverage, Q4 finished sooner than FP16 on 79 of 80 prompts and saved about one second per request.
 
-State only the trade-off supported by the group's actual evidence. Link the final graphs and recorded section in the project README.
+For speed and completion on this setup, I’d choose Q4. We still need the team’s math, coding and memory results to decide which version makes the most sense overall.

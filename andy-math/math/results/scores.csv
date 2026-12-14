@@ -1,0 +1,101 @@
+run_id,model_digest,question_id,turn,correct,reference_version,error_category,grader_notes
+math-20261212,de47f806df145a7f39177339d025dfada5e87c294a76f0d46392ce48cd5168a1,111,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,de47f806df145a7f39177339d025dfada5e87c294a76f0d46392ce48cd5168a1,111,2,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,de47f806df145a7f39177339d025dfada5e87c294a76f0d46392ce48cd5168a1,112,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,de47f806df145a7f39177339d025dfada5e87c294a76f0d46392ce48cd5168a1,112,2,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,de47f806df145a7f39177339d025dfada5e87c294a76f0d46392ce48cd5168a1,113,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,de47f806df145a7f39177339d025dfada5e87c294a76f0d46392ce48cd5168a1,113,2,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,de47f806df145a7f39177339d025dfada5e87c294a76f0d46392ce48cd5168a1,114,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,de47f806df145a7f39177339d025dfada5e87c294a76f0d46392ce48cd5168a1,114,2,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,de47f806df145a7f39177339d025dfada5e87c294a76f0d46392ce48cd5168a1,115,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,de47f806df145a7f39177339d025dfada5e87c294a76f0d46392ce48cd5168a1,115,2,0,1,context carryover,PROVISIONAL: $76 counts only the 38 terminal boarders; the frozen key counts all 50 boardings ($100).
+math-20261212,de47f806df145a7f39177339d025dfada5e87c294a76f0d46392ce48cd5168a1,116,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,de47f806df145a7f39177339d025dfada5e87c294a76f0d46392ce48cd5168a1,116,2,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,de47f806df145a7f39177339d025dfada5e87c294a76f0d46392ce48cd5168a1,117,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,de47f806df145a7f39177339d025dfada5e87c294a76f0d46392ce48cd5168a1,117,2,0,1,arithmetic,PROVISIONAL: Derived -15 < x < -5 correctly but counted 4 integers instead of 9.
+math-20261212,de47f806df145a7f39177339d025dfada5e87c294a76f0d46392ce48cd5168a1,118,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,de47f806df145a7f39177339d025dfada5e87c294a76f0d46392ce48cd5168a1,118,2,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,de47f806df145a7f39177339d025dfada5e87c294a76f0d46392ce48cd5168a1,119,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,de47f806df145a7f39177339d025dfada5e87c294a76f0d46392ce48cd5168a1,119,2,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,de47f806df145a7f39177339d025dfada5e87c294a76f0d46392ce48cd5168a1,120,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,de47f806df145a7f39177339d025dfada5e87c294a76f0d46392ce48cd5168a1,120,2,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,1fe27cd0c26a4a93e541cd9de5b02ff07c7d04ef716db43cd7cb430b6fdd4765,111,1,0,1,incomplete answer,PROVISIONAL: Aborted by the Ollama token-repeat guard; no final answer.
+math-20261212,1fe27cd0c26a4a93e541cd9de5b02ff07c7d04ef716db43cd7cb430b6fdd4765,111,2,0,1,incomplete answer,PROVISIONAL: Aborted by the Ollama token-repeat guard; no final answer.
+math-20261212,1fe27cd0c26a4a93e541cd9de5b02ff07c7d04ef716db43cd7cb430b6fdd4765,112,1,0,1,incomplete answer,PROVISIONAL: Aborted by the Ollama token-repeat guard; no final answer.
+math-20261212,1fe27cd0c26a4a93e541cd9de5b02ff07c7d04ef716db43cd7cb430b6fdd4765,112,2,0,1,incomplete answer,PROVISIONAL: Aborted by the Ollama token-repeat guard; no final answer.
+math-20261212,1fe27cd0c26a4a93e541cd9de5b02ff07c7d04ef716db43cd7cb430b6fdd4765,113,1,0,1,incomplete answer,PROVISIONAL: Aborted by the Ollama token-repeat guard; no final answer.
+math-20261212,1fe27cd0c26a4a93e541cd9de5b02ff07c7d04ef716db43cd7cb430b6fdd4765,113,2,0,1,incomplete answer,PROVISIONAL: Aborted by the Ollama token-repeat guard; no final answer.
+math-20261212,1fe27cd0c26a4a93e541cd9de5b02ff07c7d04ef716db43cd7cb430b6fdd4765,114,1,0,1,incomplete answer,PROVISIONAL: Aborted by the Ollama token-repeat guard; no final answer.
+math-20261212,1fe27cd0c26a4a93e541cd9de5b02ff07c7d04ef716db43cd7cb430b6fdd4765,114,2,0,1,incomplete answer,PROVISIONAL: Aborted by the Ollama token-repeat guard; no final answer.
+math-20261212,1fe27cd0c26a4a93e541cd9de5b02ff07c7d04ef716db43cd7cb430b6fdd4765,115,1,0,1,incomplete answer,PROVISIONAL: Aborted by the Ollama token-repeat guard; no final answer.
+math-20261212,1fe27cd0c26a4a93e541cd9de5b02ff07c7d04ef716db43cd7cb430b6fdd4765,115,2,0,1,incomplete answer,PROVISIONAL: Aborted by the Ollama token-repeat guard; no final answer.
+math-20261212,1fe27cd0c26a4a93e541cd9de5b02ff07c7d04ef716db43cd7cb430b6fdd4765,116,1,0,1,incomplete answer,PROVISIONAL: Aborted by the Ollama token-repeat guard; no final answer.
+math-20261212,1fe27cd0c26a4a93e541cd9de5b02ff07c7d04ef716db43cd7cb430b6fdd4765,116,2,0,1,incomplete answer,PROVISIONAL: Aborted by the Ollama token-repeat guard; no final answer.
+math-20261212,1fe27cd0c26a4a93e541cd9de5b02ff07c7d04ef716db43cd7cb430b6fdd4765,117,1,0,1,incomplete answer,PROVISIONAL: Aborted by the Ollama token-repeat guard; no final answer.
+math-20261212,1fe27cd0c26a4a93e541cd9de5b02ff07c7d04ef716db43cd7cb430b6fdd4765,117,2,0,1,incomplete answer,PROVISIONAL: Aborted by the Ollama token-repeat guard; no final answer.
+math-20261212,1fe27cd0c26a4a93e541cd9de5b02ff07c7d04ef716db43cd7cb430b6fdd4765,118,1,0,1,incomplete answer,PROVISIONAL: Aborted by the Ollama token-repeat guard; no final answer.
+math-20261212,1fe27cd0c26a4a93e541cd9de5b02ff07c7d04ef716db43cd7cb430b6fdd4765,118,2,0,1,incomplete answer,PROVISIONAL: Aborted by the Ollama token-repeat guard; no final answer.
+math-20261212,1fe27cd0c26a4a93e541cd9de5b02ff07c7d04ef716db43cd7cb430b6fdd4765,119,1,0,1,incomplete answer,PROVISIONAL: Aborted by the Ollama token-repeat guard; no final answer.
+math-20261212,1fe27cd0c26a4a93e541cd9de5b02ff07c7d04ef716db43cd7cb430b6fdd4765,119,2,0,1,incomplete answer,PROVISIONAL: Aborted by the Ollama token-repeat guard; no final answer.
+math-20261212,1fe27cd0c26a4a93e541cd9de5b02ff07c7d04ef716db43cd7cb430b6fdd4765,120,1,0,1,incomplete answer,PROVISIONAL: Aborted by the Ollama token-repeat guard; no final answer.
+math-20261212,1fe27cd0c26a4a93e541cd9de5b02ff07c7d04ef716db43cd7cb430b6fdd4765,120,2,0,1,incomplete answer,PROVISIONAL: Aborted by the Ollama token-repeat guard; no final answer.
+math-20261212,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b,111,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b,111,2,0,1,algebra/logic,PROVISIONAL: Computed 5π/2 instead of 5π (circumradius √10/2 instead of √5).
+math-20261212,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b,112,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b,112,2,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b,113,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b,113,2,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b,114,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b,114,2,0,1,algebra/logic,PROVISIONAL: Answered 1/4 instead of 1.
+math-20261212,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b,115,1,0,1,algebra/logic,PROVISIONAL: Solved the passenger equation incorrectly and answered 25 instead of 38.
+math-20261212,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b,115,2,0,1,ambiguous answer,PROVISIONAL: Answered $50 using the 25-rider reading; scored 0 under the frozen $100 key.
+math-20261212,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b,116,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b,116,2,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b,117,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b,117,2,0,1,arithmetic,PROVISIONAL: Derived -15 < x < -5 correctly but counted 4 integers instead of 9.
+math-20261212,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b,118,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b,118,2,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b,119,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b,119,2,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b,120,1,0,1,arithmetic,PROVISIONAL: Computed f(2) = 6 instead of 0.
+math-20261212,357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b,120,2,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,9f78f77287162f019fbdd90878ea6aef49fc34e7f7f0fe19fd0eeb55d49addc6,111,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,9f78f77287162f019fbdd90878ea6aef49fc34e7f7f0fe19fd0eeb55d49addc6,111,2,0,1,algebra/logic,PROVISIONAL: Computed 5π/2 instead of 5π (circumradius √10/2 instead of √5).
+math-20261212,9f78f77287162f019fbdd90878ea6aef49fc34e7f7f0fe19fd0eeb55d49addc6,112,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,9f78f77287162f019fbdd90878ea6aef49fc34e7f7f0fe19fd0eeb55d49addc6,112,2,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,9f78f77287162f019fbdd90878ea6aef49fc34e7f7f0fe19fd0eeb55d49addc6,113,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,9f78f77287162f019fbdd90878ea6aef49fc34e7f7f0fe19fd0eeb55d49addc6,113,2,0,1,algebra/logic,PROVISIONAL: Conditional probability answered 23% instead of 0.
+math-20261212,9f78f77287162f019fbdd90878ea6aef49fc34e7f7f0fe19fd0eeb55d49addc6,114,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,9f78f77287162f019fbdd90878ea6aef49fc34e7f7f0fe19fd0eeb55d49addc6,114,2,0,1,algebra/logic,PROVISIONAL: Answered 5/6 instead of 1.
+math-20261212,9f78f77287162f019fbdd90878ea6aef49fc34e7f7f0fe19fd0eeb55d49addc6,115,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,9f78f77287162f019fbdd90878ea6aef49fc34e7f7f0fe19fd0eeb55d49addc6,115,2,0,1,ambiguous answer,PROVISIONAL: Answered $50 using the 25-rider reading; scored 0 under the frozen $100 key.
+math-20261212,9f78f77287162f019fbdd90878ea6aef49fc34e7f7f0fe19fd0eeb55d49addc6,116,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,9f78f77287162f019fbdd90878ea6aef49fc34e7f7f0fe19fd0eeb55d49addc6,116,2,0,1,algebra/logic,PROVISIONAL: Left z - x = -z instead of substituting y; expected -y/2.
+math-20261212,9f78f77287162f019fbdd90878ea6aef49fc34e7f7f0fe19fd0eeb55d49addc6,117,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,9f78f77287162f019fbdd90878ea6aef49fc34e7f7f0fe19fd0eeb55d49addc6,117,2,0,1,arithmetic,PROVISIONAL: Derived -15 < x < -5 correctly but counted 4 integers instead of 9.
+math-20261212,9f78f77287162f019fbdd90878ea6aef49fc34e7f7f0fe19fd0eeb55d49addc6,118,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,9f78f77287162f019fbdd90878ea6aef49fc34e7f7f0fe19fd0eeb55d49addc6,118,2,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,9f78f77287162f019fbdd90878ea6aef49fc34e7f7f0fe19fd0eeb55d49addc6,119,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,9f78f77287162f019fbdd90878ea6aef49fc34e7f7f0fe19fd0eeb55d49addc6,119,2,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,9f78f77287162f019fbdd90878ea6aef49fc34e7f7f0fe19fd0eeb55d49addc6,120,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,9f78f77287162f019fbdd90878ea6aef49fc34e7f7f0fe19fd0eeb55d49addc6,120,2,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,cd6aa8b25d7af6e11b3d06e0b5f318ab1cd6c9da19813f4bf21a33e1e278ce9a,111,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,cd6aa8b25d7af6e11b3d06e0b5f318ab1cd6c9da19813f4bf21a33e1e278ce9a,111,2,0,1,algebra/logic,PROVISIONAL: Computed 5π/2 instead of 5π (circumradius √10/2 instead of √5).
+math-20261212,cd6aa8b25d7af6e11b3d06e0b5f318ab1cd6c9da19813f4bf21a33e1e278ce9a,112,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,cd6aa8b25d7af6e11b3d06e0b5f318ab1cd6c9da19813f4bf21a33e1e278ce9a,112,2,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,cd6aa8b25d7af6e11b3d06e0b5f318ab1cd6c9da19813f4bf21a33e1e278ce9a,113,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,cd6aa8b25d7af6e11b3d06e0b5f318ab1cd6c9da19813f4bf21a33e1e278ce9a,113,2,0,1,algebra/logic,PROVISIONAL: Conditional probability answered 19/45 instead of 0.
+math-20261212,cd6aa8b25d7af6e11b3d06e0b5f318ab1cd6c9da19813f4bf21a33e1e278ce9a,114,1,0,1,algebra/logic,PROVISIONAL: Answered 17/18 instead of 35/36.
+math-20261212,cd6aa8b25d7af6e11b3d06e0b5f318ab1cd6c9da19813f4bf21a33e1e278ce9a,114,2,0,1,algebra/logic,PROVISIONAL: Answered 17/18 instead of 1.
+math-20261212,cd6aa8b25d7af6e11b3d06e0b5f318ab1cd6c9da19813f4bf21a33e1e278ce9a,115,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,cd6aa8b25d7af6e11b3d06e0b5f318ab1cd6c9da19813f4bf21a33e1e278ce9a,115,2,0,1,context carryover,PROVISIONAL: $76 counts only the 38 terminal boarders; the frozen key counts all 50 boardings ($100).
+math-20261212,cd6aa8b25d7af6e11b3d06e0b5f318ab1cd6c9da19813f4bf21a33e1e278ce9a,116,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,cd6aa8b25d7af6e11b3d06e0b5f318ab1cd6c9da19813f4bf21a33e1e278ce9a,116,2,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,cd6aa8b25d7af6e11b3d06e0b5f318ab1cd6c9da19813f4bf21a33e1e278ce9a,117,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,cd6aa8b25d7af6e11b3d06e0b5f318ab1cd6c9da19813f4bf21a33e1e278ce9a,117,2,0,1,arithmetic,PROVISIONAL: Derived -15 < x < -5 correctly but counted 5 integers instead of 9.
+math-20261212,cd6aa8b25d7af6e11b3d06e0b5f318ab1cd6c9da19813f4bf21a33e1e278ce9a,118,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,cd6aa8b25d7af6e11b3d06e0b5f318ab1cd6c9da19813f4bf21a33e1e278ce9a,118,2,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,cd6aa8b25d7af6e11b3d06e0b5f318ab1cd6c9da19813f4bf21a33e1e278ce9a,119,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,cd6aa8b25d7af6e11b3d06e0b5f318ab1cd6c9da19813f4bf21a33e1e278ce9a,119,2,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,cd6aa8b25d7af6e11b3d06e0b5f318ab1cd6c9da19813f4bf21a33e1e278ce9a,120,1,1,1,,PROVISIONAL: Correct final answer.
+math-20261212,cd6aa8b25d7af6e11b3d06e0b5f318ab1cd6c9da19813f4bf21a33e1e278ce9a,120,2,1,1,,PROVISIONAL: Correct final answer.

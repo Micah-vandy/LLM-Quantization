@@ -1,0 +1,6 @@
+model,turn1_correct_turn2_correct,turn1_correct_turn2_incorrect,turn1_incorrect_turn2_correct,turn1_incorrect_turn2_incorrect
+qwen2.5:3b-instruct-fp16,8,2,0,0
+qwen2.5:3b-instruct-q8_0,5,4,0,1
+qwen2.5:3b-instruct-q6_K,4,6,0,0
+qwen2.5:3b-instruct-q4_K_M,5,3,1,1
+qwen2.5:3b-instruct-q2_K,0,0,0,10

@@ -1,7 +1,7 @@
 {
   "base_checkpoint": "Qwen/Qwen2.5-3B-Instruct",
   "base_revision": null,
-  "status": "registry_manifests_verified_local_inference_pending",
+  "status": "registry_manifests_verified_speed_run_recorded",
   "conditions": [
     {
       "condition": "FP16",

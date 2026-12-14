@@ -64,7 +64,7 @@ def validate_and_group(directory, allow_incomplete=False):
     common = {q for _, q, _ in expected if all(k in observed and observed[k]["status"] == "ok"
               for k in expected if k[1] == q)}
     common = {q for q in common if {c for c, prompt, _ in expected if prompt == q} == set(names)}
-    if not common:
+    if not common and not (allow_incomplete and metadata["status"] == "partial" and len(rows) == len(expected)):
         raise ValueError("No prompts have all repetitions completed across every condition; no fair comparison can be plotted yet")
     by_prompt = defaultdict(list)
     used = [r for r in rows if r["status"] == "ok" and r["question_id"] in common]
@@ -99,16 +99,44 @@ def bar_plot(summary, metric, ylabel, title, output, marker):
     plt.close(fig)
 
 
+def completion_report(names, rows, output):
+    counts = []
+    lines = ["## Completion by model", "",
+             "Each scheduled request counts once, including any retry. Completion means the server returned a measurable response. It does not establish answer quality.", "",
+             "| Model | Completed / recorded | Completion rate | Failed twice on repeat limit | Other failures |",
+             "| --- | --- | --- | --- | --- |"]
+    for name in names:
+        recorded = [r for r in rows if r["condition"] == name]
+        completed = sum(r["status"] == "ok" for r in recorded)
+        repeats = sum(r.get("failure_kind") == "token_repeat_limit" for r in recorded)
+        other = len(recorded) - completed - repeats
+        rate = completed / len(recorded) if recorded else None
+        counts.append(dict(condition=name, recorded=len(recorded), completed=completed,
+                           completion_fraction=rate, repeat_limit_failures=repeats, other_failures=other))
+        percent = f"{rate:.1%}" if rate is not None else "N/A"
+        lines.append(f"| {name} | {completed} / {len(recorded)} | {percent} | {repeats} | {other} |")
+    write_csv(output / "completion.csv", counts)
+    return lines
+
+
 def analyze(directory, output, allow_incomplete=False):
     metadata, rows, used, prompt_means, names, complete = validate_and_group(directory, allow_incomplete)
     output.mkdir(parents=True, exist_ok=False)
     synthetic = metadata.get("synthetic", False)
     marker = "SYNTHETIC TEST DATA — " if synthetic else ("PARTIAL RUN — " if not complete else "")
+    completion = completion_report(names, rows, output)
+    if not prompt_means:
+        report = [f"# {marker}Completion results", "",
+                  "No prompt completed every repetition across all models. No paired speed comparison is possible.",
+                  "", *completion]
+        (output / "report.md").write_text("\n".join(report) + "\n", encoding="utf-8")
+        return []
     summary, categories = [], []
     for name in names:
         group = [r for r in prompt_means if r["condition"] == name]
         raw = [r for r in used if r["condition"] == name]
         result = {"condition": name, "prompts": len(group), "successful_requests_used": len(raw),
+                  "successful_retries_used": sum(r.get("attempt", 1) > 1 for r in raw),
                   "failed_requests_recorded": sum(r["condition"] == name and r["status"] != "ok" for r in rows),
                   "token_cap_fraction": sum(bool(r.get("hit_token_limit")) for r in raw) / len(raw),
                   "gpu_resident_fraction": sum(r.get("gpu_resident") is True for r in raw) / len(raw)}
@@ -157,6 +185,19 @@ def analyze(directory, output, allow_incomplete=False):
         "| --- | --- | --- | --- | --- |"]
     for r in summary:
         report.append(f"| {r['condition']} | {r['tokens_per_second_mean']:.2f} [{r['tokens_per_second_ci_low']:.2f}, {r['tokens_per_second_ci_high']:.2f}] | {r['wall_seconds_mean']:.2f} | {r['output_tokens_mean']:.1f} | {r['token_cap_fraction']:.1%} |")
+    report += ["", *completion]
+    if metadata.get("server_errors"):
+        report += ["", "## Ollama failures and retries", "",
+            f"Ollama returned {metadata['server_errors']} HTTP 5xx errors during measured requests. "
+            f"{metadata['recovered_requests']} planned requests succeeded on retry. "
+            f"The comparison includes {sum(r.get('attempt', 1) > 1 for r in used)} successful retries. "
+            "Only successful attempts contribute timing. Failed attempts, model reloads and warm-ups are excluded, "
+            "so latency estimates omit recovery costs. See [failed attempts](../server_errors.jsonl)."]
+    if not complete:
+        excluded = sorted({q["question_id"] for q in json.loads((directory / "prompts.json").read_text(encoding="utf-8"))}
+                          - {r["question_id"] for r in used})
+        report += ["", "The paired comparison excluded these question IDs across all models and repetitions "
+                   + ", ".join(map(str, excluded)) + "."]
     report += ["", "## Interpretation", "",
         "Repetitions are averaged within each prompt first. Intervals resample those prompt means, not individual repetitions. They describe variation across this workload; these fixed benchmark prompts are not a random sample of all user requests.",
         "A shorter answer can lower end-to-end latency without increasing generation throughput. Read response lengths and cap rates alongside latency. These measurements do not establish correctness or which condition has the best overall accuracy–efficiency trade-off.",
@@ -166,7 +207,7 @@ def analyze(directory, output, allow_incomplete=False):
         "## Limitations and next steps", "",
         "Check metadata.json and placement.jsonl for actual hardware, model identities, context, and CPU/GPU offloading. Read examples of truncated or unusually short responses. Explain anomalies, compare these measurements with Andrew's and Kevin's accuracy results, and relate them to Elizabeth's resource measurements."]
     if not complete:
-        report += ["", "**Incomplete run:** only prompts with every planned repetition successful for all conditions are included. This subset may be biased and must not be presented as the final full benchmark."]
+        report += ["", "**Partial speed comparison.** The timing analysis includes only prompts that completed every repetition on every model. Excluding prompts that caused failures may favor easier cases. Report the size of this subset alongside completion rates."]
     if any(r["gpu_resident_fraction"] < 1 for r in summary):
         report += ["", "**Placement differs from a GPU-only run:** some measured requests used CPU/partial offload. Timing then reflects placement as well as quantization."]
     if synthetic:
@@ -183,8 +224,9 @@ def main():
     args = parser.parse_args()
     try:
         output = args.output or args.run / "analysis"
-        analyze(args.run, output, args.allow_incomplete)
-        print(f"Wrote tables, four figures, and report: {output}")
+        summary = analyze(args.run, output, args.allow_incomplete)
+        print(f"Wrote tables, four figures, and report: {output}" if summary else
+              f"No common prompts. Wrote completion report only: {output}")
         return 0
     except (ValueError, OSError, KeyError) as exc:
         parser.exit(1, f"ERROR: {exc}\n")

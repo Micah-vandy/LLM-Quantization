@@ -1,0 +1,5 @@
+model,compared,only_fp16,both,only_variant,neither
+qwen2.5:3b-instruct-q8_0,20,4,14,0,2
+qwen2.5:3b-instruct-q6_K,20,4,14,0,2
+qwen2.5:3b-instruct-q4_K_M,20,4,14,0,2
+qwen2.5:3b-instruct-q2_K,20,18,0,0,2

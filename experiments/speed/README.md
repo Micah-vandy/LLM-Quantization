@@ -1,6 +1,6 @@
 # Generation speed — Micah
 
-**Implementation ready; laptop measurements pending.** The runner, analysis, and software tests are implemented. No real model-speed results have been collected by this code in the cloud workspace. Run the experiment on the laptop whose performance you want to report.
+[Read the speed comparison](../../results/speed/README.md) · [PDF](../../results/speed/Micah-Speed-Report.pdf) · [Reproduce the published figures offline](../../results/speed/README.md#reproduce-the-figures)
 
 ## Question and rationale
 
@@ -9,6 +9,10 @@ How does weight quantization change the generation throughput and response laten
 This connects model representation to inference efficiency and controlled evaluation. MT-Bench supplies a fixed, diverse workload; we use its first turns for timing rather than its official multi-turn quality score. Andrew and Kevin evaluate correctness separately, and Elizabeth evaluates resource use.
 
 ## Start on your laptop
+
+For Windows with Python 3.12 and Ollama installed, the standalone download and the repository both include `RUN-ME.cmd`. Extract the project to a new folder, start Ollama, and double-click the launcher. It installs dependencies in a local virtual environment and pulls only missing model tags. It runs a fresh 40-request pilot with Q2 first, then automatically starts the 1,200-request experiment with the standard model order and rotation. Pilot data stays separate. Use the individual commands below if you want to review the pilot before proceeding. The launcher requires full GPU placement.
+
+Look for `Micah-results-*.zip` beside the launcher. It contains only this session's pilot and full experiment directories. If a run stops on an error, check `Micah-error-*.txt` beside the launcher and keep the run directory. For setup errors before a run begins, copy the terminal error.
 
 Install [Python 3.10+](https://www.python.org/downloads/), [Git](https://git-scm.com/downloads), and [Ollama](https://ollama.com/download). Open Ollama so its local server is running. Keep the laptop plugged in, choose a consistent power/performance mode, and close games or other GPU workloads. Record the mode with `--notes`. About **15.2 GB of model weights** will be downloaded; allow at least 20 GB of free disk space plus space for results.
 
@@ -20,6 +24,8 @@ cd LLM-Quantization
 ```
 
 If you already have a clone, open a terminal in it and run `git pull --ff-only` first. Do not discard your own uncommitted work.
+
+Prompt checksums accept Windows CRLF or Unix LF record separators while still rejecting other file changes. Git attributes keep new JSONL checkouts in LF format; the runner also supports older Windows checkouts. Each run records the actual file checksum and the normalization policy alongside the pinned checksum.
 
 ### Windows PowerShell
 
@@ -69,6 +75,20 @@ The runner verifies that only the expected model is loaded and checks GPU reside
 
 Fresh conversations do not guarantee an empty prefix cache. This is a warm-model workload with the runtime's normal prefix reuse. Input counts and prompt-evaluation times are saved; no cold-prefill claim is made. The code checks reported input length against the context/output budget, but the pilot should also check that inputs are not being truncated by the runtime. Server configuration must be controlled by the operator: ensure one request at a time, stable flash-attention/KV-cache settings, and no other clients. Client environment variables alone cannot prove server settings.
 
+## If FP16 uses CPU offloading on your laptop
+
+You can still compare all five variants as a **practical deployment comparison on this laptop**. The quick runner accepts the same explicit offloading option as the underlying benchmark:
+
+```bat
+git pull --ff-only
+.venv\Scripts\python.exe experiments/speed/run_local.py --allow-cpu
+.venv\Scripts\python.exe experiments/speed/run_local.py --full --allow-cpu
+```
+
+Review the pilot before starting the full run. Already downloaded models do not need downloading again. These commands produce separate `pilot-offload-TIMESTAMP` and `full-offload-TIMESTAMP` directories.
+
+This flag does not force every model onto the CPU or make their placement identical. It permits Ollama's automatic placement, keeps the model-identity and context checks, records placement, and labels partial-offload results in the report. A smaller quantized model fitting on the GPU while FP16 partially runs on the CPU is a useful deployment finding, but its speed difference is **not an isolated effect of numerical precision**. State this limitation in the written discussion and presentation. Do not pool GPU-only and offload runs.
+
 ## Metrics and analysis
 
 Ollama durations are nanoseconds:
@@ -103,7 +123,13 @@ Each invocation makes a new `results/speed/pilot-TIMESTAMP/` or `results/speed/f
 
 Graphs are `throughput.png`, `latency.png`, `output_lengths.png`, and `by_category.png`. They live with the run to keep data and figures together. Link the final report from the main README and copy final publication figures to figures/ only if needed.
 
-Every completed request is flushed to disk. Existing run/analysis directories are never overwritten. On an error the runner stops, records the failure, attempts to unload its model, and preserves completed measurements. There is no automatic retry or resume that could mix machine states. Restart in a new run directory after fixing the issue. Partial runs are rejected by analysis unless `--allow-incomplete` is explicitly set; partial analysis only compares prompts whose planned repetitions succeeded for every condition and is prominently labeled.
+### Handling Ollama errors
+
+Each run uses a fresh directory and flushes every response to disk. If Ollama returns an HTTP 5xx error on a measured chat request, the runner records the error detail and failed attempt duration in `server_errors.jsonl`. It resets that model session, verifies the digest, warms up, checks placement and retries the same prompt once with the same settings. The report counts recoveries. Only the successful attempt contributes throughput and latency, so these metrics exclude downtime and recovery costs. Warm-ups and placement checks after recovery are logged separately.
+
+After two failed attempts for one prompt, the runner saves one error row. If both attempts return Ollama's HTTP 500 message `prediction aborted, token repeat limit reached`, the runner records a `token_repeat_limit` failure and continues even on consecutive prompts. This rule applies equally to every model. Two consecutive unrecovered prompts in a model block with other or mixed server errors still stop the run. Identity, device placement, context, invalid timing, warm-up and other unrecoverable errors also stop the run. Preserve the failed directory for diagnosis.
+
+The report and `analysis/completion.csv` show completion rates across all recorded requests per model, including failures. A retry counts toward its original request. Completion does not imply correctness. If any requests fail, the **partial** speed comparison uses only prompts with all repetitions successful on every model and lists the excluded IDs. Report the reduced count and potential selection bias. A partial pilot can proceed to an independent full run. Standalone analysis of partial runs requires `--allow-incomplete`. If every planned request was attempted but no prompt qualified, only completion counts are reported.
 
 ## Useful individual commands
 
@@ -120,8 +146,4 @@ Use your virtual environment's Python path as above. All model setup and validat
 
 ## Results, discussion, and presentation
 
-**Real results are pending.** The software tests use explicitly synthetic HTTP responses and are not Qwen performance measurements. The scripts were validated without an NVIDIA GPU or Ollama model inference in the development workspace.
-
-After running on the laptop, inspect the generated report and discuss whether throughput differences are consistent across categories, whether latency tracks output lengths, whether intervals overlap, and whether temperature, power, CPU offloading, or kernel support plausibly explain anomalies. Those mechanisms are hypotheses unless additional measurements establish them. Pair the speed results with the team's accuracy/resource results before recommending a quantization level.
-
-See [Micah's presentation notes](presentation.md) for a three-minute outline. Add the measured results and interpretations before recording.
+The run attempted every scheduled request. Q4 returned 240 of 240 responses, while Q2 returned 135 of 240. The [report](../../results/speed/README.md) separates timing on matched prompts from completion across the full schedule. The [presentation notes](presentation.md) cover the findings, example and limitations.
