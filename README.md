@@ -108,7 +108,7 @@ Software validation:
 python -m unittest discover -s experiments/speed -p "test_*.py" -v
 ```
 
-These tests use synthetic responses to validate software behavior, not to measure model performance. The other experiment folders still contain plans awaiting their owners' implementations.
+These tests use synthetic responses to validate software behavior, not to measure model performance.
 
 ## 4. Results
 

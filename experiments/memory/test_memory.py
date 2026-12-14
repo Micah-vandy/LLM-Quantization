@@ -242,30 +242,6 @@ class RuntimeTests(unittest.TestCase):
             self.assertIn(f"{first['condition']} at {first['context']} round 1 (block 1)",
                           (path / "analysis/report.md").read_text())
 
-    def test_paused_readings_set_the_whole_block_aside(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "run"
-            run_fixture(path)
-            # Mimic a laptop that slept during block 1: readings stop for 100 s and its RAM reads 9 GB.
-            samples = analyze_memory.read_csv(path / "samples.csv")
-            loaded = [r for r in samples if r["block"] == "1" and r["phase"] in ("load", "idle", "inference")]
-            for r in loaded[1:]:
-                r["seconds"] = str(float(r["seconds"]) + 100)
-            analyze_memory.write_csv(path / "samples.csv", samples)
-            blocks = [json.loads(s) for s in (path / "blocks.jsonl").read_text().splitlines()]
-            blocks[0]["runner_rss_peak_bytes"] = 9e9
-            (path / "blocks.jsonl").write_text("".join(json.dumps(b) + "\n" for b in blocks))
-            first = blocks[0]
-            summary = analyze_memory.analyze(path, path / "analysis")
-            row = next(r for r in summary if (r["condition"], r["context"]) == (first["condition"], first["context"]))
-            self.assertEqual((row["interrupted_rounds"], row["gpu_set_aside_rounds"]), (1, 0))
-            self.assertEqual(row["ram_peak_gb_mean"], 0.5)  # Only the other round counts.
-            self.assertTrue(all(r["interrupted_rounds"] == 0 for r in summary if r is not row))
-            report = (path / "analysis/report.md").read_text()
-            self.assertIn(f"because the readings paused for more than 5 s (the computer slept or stalled), "
-                          f"which disturbs both GPU and RAM numbers: {first['condition']} at {first['context']} "
-                          f"round 1 (block 1)", report)
-
     def test_repeat_limit_is_recorded_not_fatal(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "run"

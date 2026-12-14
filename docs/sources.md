@@ -65,4 +65,4 @@ The five weight files total 15.21 GB. Measured storage, GPU memory, and RAM are 
 
 ## Project licensing
 
-The team has not chosen a license for its original code. Third-party model and dataset terms are separate from any license the team later selects. Model weights are not stored in this repository.
+The repository does not include a license for the team's original code. The licenses above apply only to the model, datasets, and tools they cover. Model weights are not stored in this repository.

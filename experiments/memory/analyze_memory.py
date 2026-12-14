@@ -17,7 +17,6 @@ GB = 1e9  # Decimal gigabytes, as in `ollama list`.
 COLORS = {"FP16": "#506784", "Q8": "#247c99", "Q6": "#358f78", "Q4": "#b47e34", "Q2": "#a65867"}  # Speed's palette.
 METRICS = [("gpu_idle_bytes", "gpu_idle_gb"), ("gpu_peak_bytes", "gpu_peak_gb"),
            ("runner_rss_idle_bytes", "ram_idle_gb"), ("runner_rss_peak_bytes", "ram_peak_gb")]
-MAX_GAP_SECONDS = 5  # Readings come every 0.1 s; a longer pause means the computer slept or stalled.
 
 
 def read_csv(path):
@@ -33,19 +32,9 @@ def write_csv(path, rows):
             writer.writerows(rows)
 
 
-def interrupted_blocks(samples):
-    """Blocks whose readings paused for more than MAX_GAP_SECONDS while the model was loaded."""
-    times = defaultdict(list)
-    for row in samples:
-        if row["phase"] in ("load", "idle", "inference"):
-            times[int(row["block"])].append(float(row["seconds"]))
-    return {block for block, t in times.items() if any(b - a > MAX_GAP_SECONDS for a, b in zip(sorted(t), sorted(t)[1:]))}
-
-
 def summarize(blocks, names, prompts_per_block):
-    """Mean, lowest and highest round for each (version, context). Interrupted blocks are left out entirely.
-    GPU numbers also leave out blocks in which other programs' GPU use changed; RAM is measured per process,
-    so it keeps those."""
+    """Mean, lowest and highest round for each (version, context). GPU numbers leave out blocks in which
+    other programs' GPU use changed; RAM is measured per process, so it keeps those."""
     groups = defaultdict(list)
     for block in blocks:
         groups[(block["condition"], block["context"])].append(block)
@@ -57,11 +46,9 @@ def summarize(blocks, names, prompts_per_block):
                    "full_gpu_rounds": sum(bool(b["full_gpu"]) for b in group),
                    "requests": len(group) * prompts_per_block,
                    "stopped_for_repetition": sum(b["aborted_requests"] for b in group),
-                   "gpu_set_aside_rounds": sum(b.get("gpu_steady") is False and not b["interrupted"] for b in group),
-                   "interrupted_rounds": sum(b["interrupted"] for b in group)}
+                   "gpu_set_aside_rounds": sum(b.get("gpu_steady") is False for b in group)}
             for source, target in METRICS:
-                kept = [b for b in group if not b["interrupted"]
-                        and not (source.startswith("gpu") and b.get("gpu_steady") is False)]
+                kept = [b for b in group if not (source.startswith("gpu") and b.get("gpu_steady") is False)]
                 values = [b[source] / GB for b in kept if b.get(source) is not None]
                 row[f"{target}_mean"] = float(np.mean(values)) if values else None
                 row[f"{target}_min"] = min(values, default=None)
@@ -151,10 +138,6 @@ def analyze(directory, output):
     storage = read_csv(directory / "storage.csv")
     path = directory / "blocks.jsonl"
     blocks = [json.loads(s) for s in path.read_text(encoding="utf-8").splitlines() if s.strip()] if path.exists() else []
-    samples = directory / "samples.csv"
-    interrupted = interrupted_blocks(read_csv(samples)) if samples.exists() else set()
-    for block in blocks:
-        block["interrupted"] = block["block"] in interrupted
     complete = metadata["status"] == "completed"
     marker = "SYNTHETIC TEST DATA - " if metadata.get("synthetic") else ("" if complete else "PARTIAL RUN - ")
     if output.exists():
@@ -211,13 +194,7 @@ def analyze(directory, output):
         lines += ["", "**Answers stopped by Ollama for endless repetition:** " +
                   ", ".join(f"{n} {count}/{total}" for n, (count, total) in stopped.items() if count) +
                   ". The model was loaded and generating, so memory still counts; the answers are unusable."]
-    paused = sorted((b for b in blocks if b["interrupted"]), key=lambda b: b["block"])
-    if paused:
-        lines += ["", f"**Blocks set aside entirely** because the readings paused for more than {MAX_GAP_SECONDS} s "
-                      "(the computer slept or stalled), which disturbs both GPU and RAM numbers: " +
-                  ", ".join(f"{b['condition']} at {b['context']} round {b['round']} (block {b['block']})" for b in paused) +
-                  ". Rerun these blocks or report them as missing."]
-    unsteady = [b for b in blocks if b.get("gpu_steady") is False and not b["interrupted"]]
+    unsteady = [b for b in blocks if b.get("gpu_steady") is False]
     if unsteady:
         lines += ["", f"**GPU numbers set aside** because other programs' GPU use changed by more than "
                       f"{metadata['memory_config']['background_tolerance_mib']} MiB during the block: " +

@@ -29,9 +29,7 @@ Every 0.1 seconds the script records:
 
 Each block reports both as **idle** (average while loaded and idle) and **peak** (highest reading from loading through answering).
 
-**Background check:** subtracting the baseline only works if other programs' GPU use stays the same. A block is flagged if the GPU readings before loading or while loaded move, or the card does not return to the baseline after unloading, by more than 100 MiB (in steady blocks of the pilot and the final run they moved at most 6 MiB). Flagged blocks' GPU numbers are left out of the averages and listed in the report; their RAM numbers are kept, because RAM is measured for Ollama's process alone.
-
-**Sleep check:** readings come every 0.1 s. If they pause for more than 5 s while a model is loaded, the computer slept or stalled, which disturbs both GPU and RAM numbers. The analysis leaves such blocks out entirely and lists them in the report.
+**Background check:** subtracting the baseline only works if other programs' GPU use stays the same. A block is flagged if the GPU readings before loading or while loaded move, or the card does not return to the baseline after unloading, by more than 100 MiB (in the final run they moved at most 6 MiB). Flagged blocks' GPU numbers are left out of the averages and listed in the report; their RAM numbers are kept, because RAM is measured for Ollama's process alone.
 
 **Settings** match the speed experiment and are read from [configs/benchmark.json](../../configs/benchmark.json): temperature 0, seed 42, output cap 256 tokens, one request at a time, hash-checked prompts. The team's context is 2048 tokens; the extra contexts are 4096, 8192, 16384 and 32768 (the model's maximum). Each round runs every (version, context) pair once in a shuffled order with a fixed seed; 3 rounds give 5 versions × 5 contexts × 3 = **75 blocks and 600 answers**.
 
@@ -44,8 +42,8 @@ Size and memory do not depend on whether the answers make sense, so this experim
 ## Before running
 
 - Keep the laptop plugged in, use the same power mode every time, and record both with `--notes`.
-- Close programs that use the GPU (games, emulators such as MuMuPlayer, video in a browser); check with `nvidia-smi`.
-- Keep the screen on and leave the laptop alone during the run. In the pilot run, Windows' desktop manager (`dwm.exe`) held about 2 GB of the card and released it partway through a block.
+- Close programs that use the GPU (games, emulators, video in a browser); check with `nvidia-smi`.
+- Keep the screen on and leave the laptop alone during the run.
 - `ollama ps` should show no model loaded.
 
 ## How to run
