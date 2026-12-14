@@ -1,0 +1,20 @@
+{
+  "models": [
+    "qwen2.5:3b-instruct-fp16",
+    "qwen2.5:3b-instruct-q8_0",
+    "qwen2.5:3b-instruct-q6_K",
+    "qwen2.5:3b-instruct-q4_K_M",
+    "qwen2.5:3b-instruct-q2_K"
+  ],
+  "base_url": "http://localhost:11434",
+  "category": "math",
+  "system": "Solve the mathematical problem and clearly state your final answer.",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 8192,
+    "num_predict": 4096,
+    "num_gpu": 99
+  },
+  "timeout_seconds": 600
+}

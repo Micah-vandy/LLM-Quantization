@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.log
+.DS_Store
+
+# Slidev presentation
+presentation/node_modules/
+presentation/dist/
+presentation/.slidev/
+presentation/.vite/
+presentation/exports/qa/
+presentation/exports/slides/
