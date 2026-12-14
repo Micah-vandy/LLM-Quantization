@@ -144,8 +144,11 @@ def load_inputs(models_path, config_path, limit=None, repetitions=None):
         raise ValueError("Output limit must leave room for the prompt in the context")
     path = ROOT / config["prompt_file"]
     raw = path.read_bytes()
-    if config.get("prompt_sha256") != sha256(raw):
+    canonical = raw.replace(b"\r\n", b"\n")
+    if config.get("prompt_sha256") != sha256(canonical):
         raise ValueError("Prompt hash differs from the configured snapshot; review and freeze it before running")
+    config["prompt_file_observed_sha256"] = sha256(raw)
+    config["prompt_checksum_policy"] = "Normalize CRLF record separators to LF; all other bytes must match the pinned snapshot"
     prompts = [json.loads(line) for line in raw.decode("utf-8").splitlines() if line.strip()]
     if len({p["question_id"] for p in prompts}) != len(prompts):
         raise ValueError("Prompt IDs must be unique")

@@ -21,6 +21,8 @@ cd LLM-Quantization
 
 If you already have a clone, open a terminal in it and run `git pull --ff-only` first. Do not discard your own uncommitted work.
 
+Prompt checksums accept Windows CRLF or Unix LF record separators while still rejecting other file changes. Git attributes keep new JSONL checkouts in LF format; the runner also supports older Windows checkouts. Each run records the actual file checksum and the normalization policy alongside the pinned checksum.
+
 ### Windows PowerShell
 
 These commands use the virtual environment directly, so no PowerShell activation-policy change is needed. Use `py` instead of `python` for the first command if that is how Python is installed.

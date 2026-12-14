@@ -85,6 +85,22 @@ def server(zero_duration=False, cpu=False, wrong_digest=False):
 
 
 class SpeedTests(unittest.TestCase):
+    def test_windows_line_endings_preserve_prompt_identity(self):
+        config = json.loads((bench.ROOT / "configs/benchmark.json").read_text())
+        raw = (bench.ROOT / config["prompt_file"]).read_bytes().replace(b"\r\n", b"\n")
+        with tempfile.TemporaryDirectory() as tmp:
+            prompt_file = Path(tmp) / "prompts.jsonl"
+            prompt_file.write_bytes(raw.replace(b"\n", b"\r\n"))
+            config["prompt_file"] = str(prompt_file)
+            config_file = Path(tmp) / "config.json"
+            config_file.write_text(json.dumps(config))
+            _, _, prompts = bench.load_inputs(bench.ROOT / "configs/models.json", config_file)
+            self.assertEqual(prompts, [json.loads(line) for line in raw.splitlines()])
+            # Still reject actual file modifications, even an extra trailing space.
+            prompt_file.write_bytes(prompt_file.read_bytes() + b" ")
+            with self.assertRaisesRegex(ValueError, "Prompt hash differs"):
+                bench.load_inputs(bench.ROOT / "configs/models.json", config_file)
+
     def run_fixture(self, path):
         models, config, prompts = fixtures()
         with server() as (client, state), patch.object(bench, "hardware", return_value={"fixture": True}), contextlib.redirect_stdout(io.StringIO()):
