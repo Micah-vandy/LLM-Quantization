@@ -1,0 +1,6 @@
+condition,n,passed,pass_at_1,ci_low,ci_high,truncated,pass,wrong_answer,runtime_error,syntax_error,timeout,generation_error
+FP16,5,4,0.8,0.3755,0.9638,0,4,1,0,0,0,0
+Q2,5,2,0.4,0.1176,0.7693,1,2,2,0,1,0,0
+Q4,5,4,0.8,0.3755,0.9638,0,4,1,0,0,0,0
+Q6,5,4,0.8,0.3755,0.9638,0,4,1,0,0,0,0
+Q8,5,4,0.8,0.3755,0.9638,0,4,1,0,0,0,0
