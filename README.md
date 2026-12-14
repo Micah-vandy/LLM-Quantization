@@ -2,8 +2,6 @@
 
 A four-person investigation of how quantization affects **Qwen2.5-3B-Instruct**, running locally through **Ollama and Python**.
 
-**Status:** Speed (Micah), code correctness (Kevin), and math accuracy (Andrew) experiments complete. The math grading is a first pass that Andrew is still reviewing. The resource experiment (Elizabeth) is pending.
-
 **[Speed comparison](results/speed/README.md) · [PDF report](results/speed/Micah-Speed-Report.pdf) · [Measurements](results/speed/measurements.csv) · [Coding results](experiments/coding/README.md)**
 
 **Presentation:** Video link pending. Add the final 10–15-minute recording here before submission.
