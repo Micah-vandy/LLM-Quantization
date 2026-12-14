@@ -120,7 +120,7 @@ Put measured records in [results/](results/README.md) and plots in [figures/](fi
 
 This test used the 10 math conversations from MT-Bench. Each conversation has a first question and a follow-up question that builds on the model's own first answer, which gives 20 questions per version. Each answer was graded as right or wrong against a fixed answer key, and an answer only counted if the final answer was correct. The grader did not know which version wrote each answer. Answers could be up to 4096 tokens long with randomness turned off. Everything was run on an NVIDIA RTX 5060 with 8 GB of memory using Ollama 0.40.21, and all five versions ran fully on the GPU. The grading is a first pass done with AI help and is still being reviewed by Andrew.
 
-![Math accuracy by version](archive/andy/math/figures/accuracy_by_model.png)
+![Math accuracy by version](andy-math/math/figures/accuracy_by_model.png)
 
 | Version | File size | Correct out of 20 | Accuracy | First question | Follow-up question | Both right (out of 10) | Change from FP16 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -132,7 +132,7 @@ This test used the 10 math conversations from MT-Bench. Each conversation has a 
 
 Across all five versions, 60 out of 100 answers were correct.
 
-![First question compared to follow-up question](archive/andy/math/figures/turn_accuracy.png)
+![First question compared to follow-up question](andy-math/math/figures/turn_accuracy.png)
 
 **Compared to FP16 question by question**
 
@@ -143,7 +143,7 @@ Across all five versions, 60 out of 100 answers were correct.
 | Q4_K_M | 14 | 4 | 0 | 2 |
 | Q2_K | 0 | 18 | 0 | 2 |
 
-![Paired results compared to FP16](archive/andy/math/figures/paired_fp16.png)
+![Paired results compared to FP16](andy-math/math/figures/paired_fp16.png)
 
 **How the follow-up depended on the first answer**
 
@@ -174,7 +174,7 @@ Across all five versions, 60 out of 100 answers were correct.
 - **Question 113 follow-up (probability)** FP16 and Q4 answered 0, while Q8 gave 19/45 and Q6 gave 23%.
 - **Other single mistakes** Q8 missed question 114's first part (17/18 instead of 35/36), Q4 missed question 115's first part (25 instead of 38), Q6 left question 116's follow-up unfinished, and Q4 missed question 120's first part (6 instead of 0).
 
-![Each version's result on every question](archive/andy/math/figures/correctness_heatmap.png)
+![Each version's result on every question](andy-math/math/figures/correctness_heatmap.png)
 
 **How the answers ended**
 
@@ -186,9 +186,9 @@ Across all five versions, 60 out of 100 answers were correct.
 | Q4_K_M | 20 | 0 | 0 | 321 | 646 |
 | Q2_K | 0 | 0 | 20 | 0 | 0 |
 
-![Accuracy compared to file size](archive/andy/math/figures/accuracy_vs_size.png)
+![Accuracy compared to file size](andy-math/math/figures/accuracy_vs_size.png)
 
-The code, questions, answer key, raw answers, and grading sheets are kept in [archive/andy/](archive/andy/).
+The code, questions, answer key, raw answers, and grading sheets are kept in [andy-math/](andy-math/).
 
 ### 4.2 Code correctness
 
