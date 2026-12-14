@@ -1,0 +1,5 @@
+{"condition": "Q8", "task_id": "HumanEval/0", "output_tokens": 99, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q8", "task_id": "HumanEval/1", "output_tokens": 137, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError"}
+{"condition": "Q8", "task_id": "HumanEval/2", "output_tokens": 91, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q8", "task_id": "HumanEval/3", "output_tokens": 114, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q8", "task_id": "HumanEval/4", "output_tokens": 170, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}

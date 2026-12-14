@@ -1,0 +1,5 @@
+{"condition": "Q2", "task_id": "HumanEval/0", "output_tokens": 145, "truncated": false, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q2", "task_id": "HumanEval/1", "output_tokens": 134, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError"}
+{"condition": "Q2", "task_id": "HumanEval/2", "output_tokens": 512, "truncated": true, "extraction": "fenced", "result": "pass", "detail": ""}
+{"condition": "Q2", "task_id": "HumanEval/3", "output_tokens": 108, "truncated": false, "extraction": "fenced", "result": "wrong_answer", "detail": "AssertionError"}
+{"condition": "Q2", "task_id": "HumanEval/4", "output_tokens": 110, "truncated": false, "extraction": "fenced", "result": "syntax_error", "detail": "IndentationError: unindent does not match any outer indentation level"}

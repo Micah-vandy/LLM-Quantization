@@ -1,0 +1,21 @@
+{
+  "status": "draft_fill_in_verified_tags_before_final_runs",
+  "dataset": "data/humaneval/HumanEval.jsonl",
+  "models": {
+    "FP16": "qwen2.5:3b-instruct-fp16",
+    "Q8":   "qwen2.5:3b-instruct-q8_0",
+    "Q6":   "qwen2.5:3b-instruct-q6_K",
+    "Q4":   "qwen2.5:3b-instruct-q4_K_M",
+    "Q2":   "qwen2.5:3b-instruct-q2_K"
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 2048,
+    "num_predict": 512
+  },
+  "system_prompt": "You are a careful Python programmer. Reply with only the complete function in a single ```python code block.",
+  "user_template": "Complete the following Python function. Keep the same signature and docstring behavior. Include any imports you need.\n\n```python\n{prompt}```",
+  "exec_timeout_seconds": 10,
+  "note": "Model tags are placeholders until the team verifies them and records digests in configs/models.json. Freeze this file before final runs."
+}
