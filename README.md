@@ -6,6 +6,17 @@ A four-person investigation of how quantization affects **Qwen2.5-3B-Instruct**,
 
 **[Speed comparison](results/speed/README.md) · [PDF report](results/speed/Micah-Speed-Report.pdf) · [Measurements](results/speed/measurements.csv) · [Coding results](experiments/coding/README.md)**
 
+## Team and roles
+
+| Member | Experiment | Other responsibility | What they did |
+| --- | --- | --- | --- |
+| Andrew | Math accuracy | Introduction and background research | Tested all five versions on the 10 MT-Bench math conversations, graded the answers against a fixed answer key, and wrote the math results, charts, report, and presentation section ([andy-math/](andy-math/)) |
+| Kevin | Code correctness | Quantization theory and technical citations | Tested all five versions on the 164 HumanEval coding problems, ran each answer against its tests, found that Ollama's Q2 file is broken, wrote the quantization theory section ([docs/quantization-theory.md](docs/quantization-theory.md)), and organized the README's results by experiment ([experiments/coding/](experiments/coding/README.md)) |
+| Micah | Generation speed | Repository organization and setup instructions | Set up the repository and shared prompts, timed 1,200 requests across all five versions, and wrote the speed report, charts, and run instructions ([experiments/speed/](experiments/speed/README.md)) |
+| Elizabeth | RAM, GPU memory, and storage | Sources, licenses, and presentation organization | Measures how much RAM, GPU memory, and storage each of the five versions needs |
+
+The full dated log of who did what is in [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
+
 **Presentation:** Video link pending. Add the final 10–15-minute recording here before submission.
 
 ## 1. Purpose and background
