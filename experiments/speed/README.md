@@ -10,6 +10,10 @@ This connects model representation to inference efficiency and controlled evalua
 
 ## Start on your laptop
 
+For Windows with Python 3.12 and Ollama installed, the standalone download and the repository both include `RUN-ME.cmd`. Extract the project to a new folder, start Ollama, and double-click the launcher. It installs dependencies in a local virtual environment and pulls only missing model tags. It runs a fresh 40-request pilot with Q2 first, then automatically starts the 1,200-request experiment with the standard model order and rotation. Pilot data stays separate. Use the individual commands below if you want to review the pilot before proceeding. The launcher requires full GPU placement.
+
+Look for `Micah-results-*.zip` beside the launcher. It contains only this session's pilot and full experiment directories. If a run stops on an error, check `Micah-error-*.txt` beside the launcher and keep the run directory. For setup errors before a run begins, copy the terminal error.
+
 Install [Python 3.10+](https://www.python.org/downloads/), [Git](https://git-scm.com/downloads), and [Ollama](https://ollama.com/download). Open Ollama so its local server is running. Keep the laptop plugged in, choose a consistent power/performance mode, and close games or other GPU workloads. Record the mode with `--notes`. About **15.2 GB of model weights** will be downloaded; allow at least 20 GB of free disk space plus space for results.
 
 Clone the repository if you have not already done so:
@@ -119,7 +123,13 @@ Each invocation makes a new `results/speed/pilot-TIMESTAMP/` or `results/speed/f
 
 Graphs are `throughput.png`, `latency.png`, `output_lengths.png`, and `by_category.png`. They live with the run to keep data and figures together. Link the final report from the main README and copy final publication figures to figures/ only if needed.
 
-Every completed request is flushed to disk. Existing run/analysis directories are never overwritten. On an error the runner stops, records the failure, attempts to unload its model, and preserves completed measurements. There is no automatic retry or resume that could mix machine states. Restart in a new run directory after fixing the issue. Partial runs are rejected by analysis unless `--allow-incomplete` is explicitly set; partial analysis only compares prompts whose planned repetitions succeeded for every condition and is prominently labeled.
+### Handling Ollama errors
+
+Each run uses a fresh directory and flushes every response to disk. If Ollama returns an HTTP 5xx error on a measured chat request, the runner records the error detail and failed attempt duration in `server_errors.jsonl`. It resets that model session, verifies the digest, warms up, checks placement and retries the same prompt once with the same settings. The report counts recoveries. Only the successful attempt contributes throughput and latency, so these metrics exclude downtime and recovery costs. Warm-ups and placement checks after recovery are logged separately.
+
+After two failed attempts for one prompt, the runner saves an error row and moves to the next prompt. Two consecutive unrecovered prompts in a model block stop the run. Identity, device placement, context, invalid timing, warm-up and other unrecoverable errors also stop the run. Preserve the failed directory for diagnosis.
+
+When all planned requests have been attempted but some failed, the launchers generate a **partial** report using only prompts with all repetitions successful on every model. It lists excluded IDs. Report the reduced count and potential selection bias. A partial pilot can proceed to an independent full run. Standalone analysis of partial runs requires `--allow-incomplete`. With no common complete prompts the analysis stops.
 
 ## Useful individual commands
 

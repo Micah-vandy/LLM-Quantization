@@ -109,6 +109,7 @@ def analyze(directory, output, allow_incomplete=False):
         group = [r for r in prompt_means if r["condition"] == name]
         raw = [r for r in used if r["condition"] == name]
         result = {"condition": name, "prompts": len(group), "successful_requests_used": len(raw),
+                  "successful_retries_used": sum(r.get("attempt", 1) > 1 for r in raw),
                   "failed_requests_recorded": sum(r["condition"] == name and r["status"] != "ok" for r in rows),
                   "token_cap_fraction": sum(bool(r.get("hit_token_limit")) for r in raw) / len(raw),
                   "gpu_resident_fraction": sum(r.get("gpu_resident") is True for r in raw) / len(raw)}
@@ -157,6 +158,18 @@ def analyze(directory, output, allow_incomplete=False):
         "| --- | --- | --- | --- | --- |"]
     for r in summary:
         report.append(f"| {r['condition']} | {r['tokens_per_second_mean']:.2f} [{r['tokens_per_second_ci_low']:.2f}, {r['tokens_per_second_ci_high']:.2f}] | {r['wall_seconds_mean']:.2f} | {r['output_tokens_mean']:.1f} | {r['token_cap_fraction']:.1%} |")
+    if metadata.get("server_errors"):
+        report += ["", "## Ollama failures and retries", "",
+            f"Ollama returned {metadata['server_errors']} HTTP 5xx errors during measured requests. "
+            f"{metadata['recovered_requests']} planned requests succeeded on retry. "
+            f"The comparison includes {sum(r.get('attempt', 1) > 1 for r in used)} successful retries. "
+            "Only successful attempts contribute timing. Failed attempts, model reloads and warm-ups are excluded, "
+            "so latency estimates omit recovery costs. See [failed attempts](../server_errors.jsonl)."]
+    if not complete:
+        excluded = sorted({q["question_id"] for q in json.loads((directory / "prompts.json").read_text(encoding="utf-8"))}
+                          - {r["question_id"] for r in used})
+        report += ["", "The paired comparison excluded these question IDs across all models and repetitions "
+                   + ", ".join(map(str, excluded)) + "."]
     report += ["", "## Interpretation", "",
         "Repetitions are averaged within each prompt first. Intervals resample those prompt means, not individual repetitions. They describe variation across this workload; these fixed benchmark prompts are not a random sample of all user requests.",
         "A shorter answer can lower end-to-end latency without increasing generation throughput. Read response lengths and cap rates alongside latency. These measurements do not establish correctness or which condition has the best overall accuracy–efficiency trade-off.",

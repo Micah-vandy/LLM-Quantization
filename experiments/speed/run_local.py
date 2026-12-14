@@ -1,6 +1,7 @@
 """Run a pilot (default) or full speed experiment and generate its analysis."""
 import argparse
 import importlib.util
+import json
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -33,7 +34,11 @@ def main():
         if not args.full:
             cmd += ["--limit", "8", "--repetitions", "1"]
         subprocess.run(cmd, check=True)
-        subprocess.run([sys.executable, str(folder / "analyze.py"), str(output)], check=True)
+        analysis = [sys.executable, str(folder / "analyze.py"), str(output)]
+        if json.loads((output / "metadata.json").read_text(encoding="utf-8"))["status"] == "partial":
+            print("Some requests failed. Generating a labeled partial comparison of common prompts.")
+            analysis.append("--allow-incomplete")
+        subprocess.run(analysis, check=True)
     except subprocess.CalledProcessError as exc:
         return exc.returncode
     except KeyboardInterrupt:

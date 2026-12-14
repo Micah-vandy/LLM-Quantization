@@ -24,8 +24,8 @@ def fixtures():
 
 
 @contextlib.contextmanager
-def server(zero_duration=False, cpu=False, wrong_digest=False):
-    models, _, _ = fixtures()
+def server(zero_duration=False, cpu=False, wrong_digest=False, *, models=None, errors=None):
+    models = models or fixtures()[0]
     mapping = {m["ollama_model"]: m for m in models["conditions"]}
     state = {"loaded": None, "chats": [], "unloads": 0}
 
@@ -33,9 +33,9 @@ def server(zero_duration=False, cpu=False, wrong_digest=False):
         def log_message(self, *args):
             pass
 
-        def reply(self, value):
+        def reply(self, value, status=200):
             raw = json.dumps(value).encode()
-            self.send_response(200)
+            self.send_response(status)
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(raw)))
             self.end_headers()
@@ -62,6 +62,11 @@ def server(zero_duration=False, cpu=False, wrong_digest=False):
             elif self.path == "/api/chat":
                 state["loaded"] = data["model"]
                 state["chats"].append(data)
+                if errors and data["options"]["num_predict"] == 256:
+                    code = errors(data)
+                    if code:
+                        self.reply({"error": "simulated Ollama failure"}, code)
+                        return
                 self.reply({"done": True, "message": {"role": "assistant", "content": "Synthetic test output"},
                     "eval_count": 100, "eval_duration": 0 if zero_duration else (2000000000 if data["model"] == "test:fp16" else 1000000000),
                     "prompt_eval_count": 20, "load_duration": 1000, "prompt_eval_duration": 1000000,
@@ -85,6 +90,64 @@ def server(zero_duration=False, cpu=False, wrong_digest=False):
 
 
 class SpeedTests(unittest.TestCase):
+    def test_pilot_request_34_recovers_after_http_500(self):
+        models, config, prompts = bench.load_inputs(bench.ROOT / "configs/models.json",
+            bench.ROOT / "configs/benchmark.json", 8, 1)
+        calls = []
+
+        def fail_once(data):
+            calls.append(data)
+            return 500 if len(calls) == 34 else None
+
+        with tempfile.TemporaryDirectory() as tmp, server(models=models, errors=fail_once) as (client, state), \
+                patch.object(bench, "hardware", return_value={}), patch.object(bench, "command"), \
+                patch.object(bench.time, "sleep"), contextlib.redirect_stdout(io.StringIO()):
+            bench.command.return_value = None
+            path = Path(tmp) / "run"
+            bench.run(client, models, config, prompts, path)
+            error = json.loads((path / "server_errors.jsonl").read_text(encoding="utf-8"))
+            self.assertEqual((error["request_number"], error["condition"], error["question_id"]), (34, "Q2", 101))
+            self.assertIn("simulated Ollama failure", error["error"])
+            self.assertEqual(calls[33], calls[34])
+            metadata, rows, used, _, _, complete = analyze.validate_and_group(path)
+            self.assertTrue(complete)
+            self.assertEqual((len(rows), len(used), len(calls)), (40, 40, 41))
+            self.assertEqual(rows[33]["attempt"], 2)
+            self.assertEqual(metadata["recovered_requests"], 1)
+            self.assertEqual(state["unloads"], 6)
+            self.assertEqual(len((path / "warmups.jsonl").read_text().splitlines()), 6)
+
+    def test_repeated_http_500_keeps_paired_subset_and_logs_failures(self):
+        def fail_one_prompt(data):
+            if data["model"] == "test:q4" and data["messages"][0]["content"] == "Question 1":
+                return 500
+
+        with tempfile.TemporaryDirectory() as tmp, server(errors=fail_one_prompt) as (client, _), \
+                patch.object(bench, "hardware", return_value={}), patch.object(bench, "command", return_value=None), \
+                patch.object(bench.time, "sleep"), contextlib.redirect_stdout(io.StringIO()):
+            path = Path(tmp) / "run"
+            bench.run(client, *fixtures(), path)
+            meta, rows, used, _, _, complete = analyze.validate_and_group(path, True)
+            self.assertFalse(complete)
+            self.assertEqual((meta["status"], meta["server_errors"], meta["failed_requests"]), ("partial", 4, 2))
+            self.assertEqual((len(rows), len(used)), (12, 8))
+            self.assertEqual({r["question_id"] for r in used}, {2, 3})
+
+    def test_systemic_failures_stop_and_client_errors_are_not_retried(self):
+        for code, attempts, recorded in [(500, 4, 2), (400, 1, 1)]:
+            with self.subTest(code=code), tempfile.TemporaryDirectory() as tmp, \
+                    server(errors=lambda data: code) as (client, state), \
+                    patch.object(bench, "hardware", return_value={}), patch.object(bench, "command", return_value=None), \
+                    patch.object(bench.time, "sleep"), contextlib.redirect_stdout(io.StringIO()):
+                path = Path(tmp) / "run"
+                with self.assertRaisesRegex(RuntimeError, "simulated Ollama failure"):
+                    bench.run(client, *fixtures(), path)
+                meta = json.loads((path / "metadata.json").read_text())
+                self.assertEqual(meta["status"], "failed")
+                self.assertEqual(meta["failed_requests"], recorded)
+                self.assertEqual(len([c for c in state["chats"] if c["options"]["num_predict"] == 256]), attempts)
+                self.assertIsNone(state["loaded"])
+
     def test_windows_line_endings_preserve_prompt_identity(self):
         config = json.loads((bench.ROOT / "configs/benchmark.json").read_text())
         raw = (bench.ROOT / config["prompt_file"]).read_bytes().replace(b"\r\n", b"\n")
