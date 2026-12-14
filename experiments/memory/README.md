@@ -47,11 +47,6 @@ Size and memory do not depend on whether the answers make sense, so this experim
 - Close programs that use the GPU (games, emulators such as MuMuPlayer, video in a browser); check with `nvidia-smi`.
 - Keep the screen on and leave the laptop alone during the run. In the pilot run, Windows' desktop manager (`dwm.exe`) held about 2 GB of the card and released it partway through a block.
 - `ollama ps` should show no model loaded.
-- **Windows and Git:** if Git's `core.autocrlf` is `true`, the prompt files get Windows line endings and the prompt check fails ("Prompt hash differs"). Restore them from the repository root with:
-
-```powershell
-python -c "from pathlib import Path; [p.write_bytes(p.read_bytes().replace(b'\r\n', b'\n')) for p in Path('data').glob('*.jsonl')]"
-```
 
 ## How to run
 
