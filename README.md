@@ -315,6 +315,5 @@ Pending. Conclusions must follow the observed evidence.
 - [results/](results/README.md) and [figures/](figures/README.md) link to measurements and plots for all four experiments.
 - [docs/sources.md](docs/sources.md): sources, licenses, and citations.
 - [docs/presentation.md](docs/presentation.md): presentation and submission checklist.
-- [CONTRIBUTING.md](CONTRIBUTING.md): team Git workflow.
 
 Model weights are excluded from Git. Third-party assets retain their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The team has not yet selected a license for its original code.
