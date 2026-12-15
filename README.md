@@ -2,7 +2,7 @@
 
 A four-person investigation of how quantization affects **Qwen2.5-3B-Instruct**, running locally through **Ollama and Python**.
 
-**[Speed comparison](results/speed/README.md) · [PDF report](results/speed/Micah-Speed-Report.pdf) · [Measurements](results/speed/measurements.csv) · [Coding results](experiments/coding/README.md)**
+**[Math](experiments/math/math/RESULTS.md) · [Coding](experiments/coding/README.md) · [Speed](results/speed/README.md) · [Memory and storage](experiments/memory/README.md) · [Team contributions](CONTRIBUTIONS.md)**
 
 **Presentation:** Video link pending. Add the final 10–15-minute recording here before submission.
 
@@ -42,6 +42,8 @@ Micah timed **80 prompts × 5 versions × 3 repetitions = 1,200 scheduled reques
 See the [shared protocol](docs/experiment-protocol.md) before collecting results.
 
 ## Setup
+
+See the instructions for [math](experiments/math/README.md), [coding](experiments/coding/README.md), [speed](experiments/speed/README.md), and [memory](experiments/memory/README.md). For the math instructions, start in `experiments/math/` so that `cd math` opens the benchmark code.
 
 Install Python 3.10+, Git, and [Ollama](https://ollama.com/download). GPU measurements run on the team's own computers; this repository does not provision a GPU.
 
@@ -118,7 +120,7 @@ Put measured records in [results/](results/README.md) and plots in [figures/](fi
 
 This test used the 10 math conversations from MT-Bench. Each conversation has a first question and a follow-up question that builds on the model's own first answer, which gives 20 questions per version. Each answer was graded as right or wrong against a fixed answer key, and an answer only counted if the final answer was correct. The grader did not know which version wrote each answer. Answers could be up to 4096 tokens long with randomness turned off. Everything was run on an NVIDIA RTX 5060 with 8 GB of memory using Ollama 0.40.21, and all five versions ran fully on the GPU. The grading is a first pass done with AI help and is still being reviewed by Andrew.
 
-![Math accuracy by version](andy-math/math/figures/accuracy_by_model.png)
+![Math accuracy by version](experiments/math/math/figures/accuracy_by_model.png)
 
 | Version | File size | Correct out of 20 | Accuracy | First question | Follow-up question | Both right (out of 10) | Change from FP16 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -130,7 +132,10 @@ This test used the 10 math conversations from MT-Bench. Each conversation has a 
 
 Across all five versions, 60 out of 100 answers were correct.
 
-![First question compared to follow-up question](andy-math/math/figures/turn_accuracy.png)
+<details>
+<summary>Detailed math results by question, follow-up, and error type</summary>
+
+![First question compared to follow-up question](experiments/math/math/figures/turn_accuracy.png)
 
 **Compared to FP16 question by question**
 
@@ -141,7 +146,7 @@ Across all five versions, 60 out of 100 answers were correct.
 | Q4_K_M | 14 | 4 | 0 | 2 |
 | Q2_K | 0 | 18 | 0 | 2 |
 
-![Paired results compared to FP16](andy-math/math/figures/paired_fp16.png)
+![Paired results compared to FP16](experiments/math/math/figures/paired_fp16.png)
 
 **How the follow-up depended on the first answer**
 
@@ -172,7 +177,7 @@ Across all five versions, 60 out of 100 answers were correct.
 - **Question 113 follow-up (probability)** FP16 and Q4 answered 0, while Q8 gave 19/45 and Q6 gave 23%.
 - **Other single mistakes** Q8 missed question 114's first part (17/18 instead of 35/36), Q4 missed question 115's first part (25 instead of 38), Q6 left question 116's follow-up unfinished, and Q4 missed question 120's first part (6 instead of 0).
 
-![Each version's result on every question](andy-math/math/figures/correctness_heatmap.png)
+![Each version's result on every question](experiments/math/math/figures/correctness_heatmap.png)
 
 **How the answers ended**
 
@@ -184,9 +189,11 @@ Across all five versions, 60 out of 100 answers were correct.
 | Q4_K_M | 20 | 0 | 0 | 321 | 646 |
 | Q2_K | 0 | 0 | 20 | 0 | 0 |
 
-![Accuracy compared to file size](andy-math/math/figures/accuracy_vs_size.png)
+![Accuracy compared to file size](experiments/math/math/figures/accuracy_vs_size.png)
 
-The code, questions, answer key, raw answers, and grading sheets are kept in [andy-math/](andy-math/).
+</details>
+
+[Math experiment](experiments/math/) · [Full analysis](experiments/math/math/RESULTS.md) · [PDF report](experiments/math/math/presentation/Math_Accuracy_Report.pdf) · [Raw answers and grading](experiments/math/math/results/)
 
 ### 4.2 Code correctness
 
@@ -218,7 +225,7 @@ On the 45 prompts where every version returned a response in all three repetitio
 
 Timing uses 135 responses per version. Completion includes every scheduled request. We averaged the three repetitions within each prompt, then averaged the paired speed ratios against FP16. Error bars show 95% intervals from 2,000 bootstrap samples of prompts.
 
-[Full analysis](results/speed/README.md) · [PDF](results/speed/Micah-Speed-Report.pdf) · [Comparison tables](results/speed/comparisons.csv) · [Completion rates](results/speed/completion.csv) · [Run metadata](results/speed/run.json)
+[Full analysis](results/speed/README.md) · [PDF](results/speed/Micah-Speed-Report.pdf) · [Measurements](results/speed/measurements.csv) · [Comparison tables](results/speed/comparisons.csv) · [Completion rates](results/speed/completion.csv) · [Run metadata](results/speed/run.json)
 
 ### 4.4 RAM, GPU memory, and storage
 
@@ -304,18 +311,10 @@ Pending. Conclusions must follow the observed evidence.
 - [CONTRIBUTIONS.md](CONTRIBUTIONS.md): ownership and completed-work log.
 - [configs/](configs/models.json): exact model records and shared settings.
 - [data/](data/README.md): prompts and provenance.
-- [experiments/](experiments/speed/README.md): four experiment folders.
+- [experiments/](experiments/) contains the four experiments and their run instructions.
+- [results/](results/README.md) and [figures/](figures/README.md) link to measurements and plots for all four experiments.
 - [docs/sources.md](docs/sources.md): sources, licenses, and citations.
 - [docs/presentation.md](docs/presentation.md): presentation and submission checklist.
 - [CONTRIBUTING.md](CONTRIBUTING.md): team Git workflow.
 
-## Team and roles
-
-| Member | Experiment | Other responsibility | What they did |
-| --- | --- | --- | --- |
-| Andrew | Math accuracy | Introduction and background research | Tested all five versions on the 10 MT-Bench math conversations, graded the answers against a fixed answer key, and wrote the math results, charts, report, and presentation section ([andy-math/](andy-math/)) |
-| Kevin | Code correctness | Quantization theory and technical citations | Tested all five versions on the 164 HumanEval coding problems, ran each answer against its tests, found that Ollama's Q2 file is broken, and wrote the quantization theory section ([docs/quantization-theory.md](docs/quantization-theory.md)) |
-| Micah | Generation speed | Repository organization and setup instructions | Set up the repository and shared prompts, timed 1,200 requests across all five versions, and wrote the speed report, charts, and run instructions ([experiments/speed/](experiments/speed/README.md)) |
-| Elizabeth | RAM, GPU memory, and storage | Sources, licenses, and presentation organization | Measures how much RAM, GPU memory, and storage each of the five versions needs |
-
-This table is also in [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
+Model weights are excluded from Git. Third-party assets retain their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The team has not yet selected a license for its original code.

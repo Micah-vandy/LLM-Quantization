@@ -1,8 +1,20 @@
 # Measured results
 
+## Math accuracy · Andrew
+
+[Analysis](../experiments/math/math/RESULTS.md) · [Scores and raw responses](../experiments/math/math/results/) · [PDF report](../experiments/math/math/presentation/Math_Accuracy_Report.pdf)
+
+## Code correctness · Kevin
+
+[HumanEval analysis](../experiments/coding/README.md) · [Final scores](coding/final/summary.csv) · [Full run](coding/final/)
+
 ## Generation speed · Micah
 
 The [December 14 report](speed/README.md) covers all 1,200 scheduled requests and identifies the subset used for paired timing. See the [PDF](speed/Micah-Speed-Report.pdf), [measurements](speed/measurements.csv), [figures](../figures/README.md) and [reproduction steps](speed/README.md#reproduce-the-figures).
+
+## Memory and storage · Elizabeth
+
+[Report](memory/full-20261214T162221Z/analysis/report.md) · [Summary](memory/full-20261214T162221Z/analysis/summary.csv) · [Full run](memory/full-20261214T162221Z/)
 
 ## Adding other experiments
 

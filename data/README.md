@@ -8,4 +8,4 @@ Speed uses all 80 first-turn MT-Bench prompts, covering eight categories, and me
 
 Each extracted prompt is sent independently. Do not include answers, reference solutions, or previous conversations in the speed requests. Preserve this snapshot for all conditions and report any later dataset changes.
 
-The data is adapted from LMSYS FastChat. See [sources](../docs/sources.md) and the bundled upstream license in [licenses/FastChat-LICENSE](../licenses/FastChat-LICENSE). The math experiment's 10 MT-Bench conversations and answer key are in [andy-math/math/data/math_questions.json](../andy-math/math/data/math_questions.json). HumanEval, used for code correctness, is in [humaneval/](humaneval/) with its manifest and MIT license.
+The data is adapted from LMSYS FastChat. See [sources](../docs/sources.md) and the bundled upstream license in [licenses/FastChat-LICENSE](../licenses/FastChat-LICENSE). The math experiment's 10 MT-Bench conversations and answer key are in [experiments/math/math/data/math_questions.json](../experiments/math/math/data/math_questions.json). HumanEval, used for code correctness, is in [humaneval/](humaneval/) with its manifest and MIT license.

@@ -15,7 +15,7 @@
 
 - Source: [MT-Bench questions in FastChat](https://github.com/lm-sys/FastChat/blob/main/fastchat/llm_judge/data/mt_bench/question.jsonl).
 - License: the FastChat repository is Apache-2.0; a copy is included at [licenses/FastChat-LICENSE](../licenses/FastChat-LICENSE).
-- Snapshots: speed and memory use commit `587d5cfa1609a43d192cedb8441cac3c17db105d` ([data/mt_bench_manifest.json](../data/mt_bench_manifest.json)). Math uses commit `b494d0c6b4e7935f1764f8439e75da3e66beccc7` ([andy-math/math/data/math_questions.json](../andy-math/math/data/math_questions.json)). Both commits have the same question file (SHA-256 `119565adbab82227089cefdb44c8d7e2cf04dc0a0ec233634c82e7d4e2a944f7`).
+- Snapshots: speed and memory use commit `587d5cfa1609a43d192cedb8441cac3c17db105d` ([data/mt_bench_manifest.json](../data/mt_bench_manifest.json)). Math uses commit `b494d0c6b4e7935f1764f8439e75da3e66beccc7` ([experiments/math/math/data/math_questions.json](../experiments/math/math/data/math_questions.json)). Both commits have the same question file (SHA-256 `119565adbab82227089cefdb44c8d7e2cf04dc0a0ec233634c82e7d4e2a944f7`).
 - Use:
   - Speed: all 80 first-turn questions, three repetitions per version.
   - Math: the 10 math conversations (IDs 111–120), both turns. The answer key was solved independently and is not taken from FastChat.
