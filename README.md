@@ -93,7 +93,7 @@ python experiments/speed/reproduce.py --output build/speed
 
 See the [report and data guide](results/speed/README.md#reproduce-the-figures) for definitions and file links.
 
-### Run Micah's speed experiment
+### Run speed experiment
 
 Follow the [laptop setup and full protocol](experiments/speed/README.md), then use these commands with your virtual environment's Python:
 
