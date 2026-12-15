@@ -308,7 +308,7 @@ Pending. Conclusions must follow the observed evidence.
 
 ## Repository guide
 
-- [CONTRIBUTIONS.md](CONTRIBUTIONS.md): ownership and completed-work log.
+- [CONTRIBUTIONS.md](CONTRIBUTIONS.md) summarizes each team member’s role and contributions.
 - [configs/](configs/models.json): exact model records and shared settings.
 - [data/](data/README.md): prompts and provenance.
 - [experiments/](experiments/) contains the four experiments and their run instructions.
