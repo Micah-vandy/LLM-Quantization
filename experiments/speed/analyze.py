@@ -205,7 +205,7 @@ def analyze(directory, output, allow_incomplete=False):
         "## Figures", "", "![Throughput](throughput.png)", "![Latency](latency.png)",
         "![Output lengths](output_lengths.png)", "![Category throughput](by_category.png)", "",
         "## Limitations and next steps", "",
-        "Check metadata.json and placement.jsonl for actual hardware, model identities, context, and CPU/GPU offloading. Read examples of truncated or unusually short responses. Explain anomalies, compare these measurements with Andrew's and Kevin's accuracy results, and relate them to Elizabeth's resource measurements."]
+        "Check metadata.json and placement.jsonl for actual hardware, model identities, context, and CPU/GPU offloading. Read examples of truncated or unusually short responses. Explain anomalies, compare these measurements with the math and coding accuracy results, and relate them to the memory and storage measurements."]
     if not complete:
         report += ["", "**Partial speed comparison.** The timing analysis includes only prompts that completed every repetition on every model. Excluding prompts that caused failures may favor easier cases. Report the size of this subset alongside completion rates."]
     if any(r["gpu_resident_fraction"] < 1 for r in summary):

@@ -1,6 +1,4 @@
-# Memory and storage — Elizabeth
-
-**Final run done on December 14, 2026.**
+# Memory and storage
 
 ## Question
 
@@ -24,20 +22,20 @@ How much disk space, GPU memory and RAM does each version of Qwen2.5-3B-Instruct
 
 Every 0.1 seconds the script records:
 
-- **GPU memory:** the whole card's use from `nvidia-smi`, minus the baseline just before loading. On Windows, `nvidia-smi` does not report GPU memory per program.
+- **GPU memory:** the whole card's use from `nvidia-smi`, minus the baseline immediately before loading. On Windows, `nvidia-smi` does not report GPU memory per program.
 - **RAM:** the working set of Ollama's model process (`llama-server.exe` on Windows), so the Python script and the Ollama server are not counted.
 
 Each block reports both as **idle** (average while loaded and idle) and **peak** (highest reading from loading through answering).
 
 **Background check:** subtracting the baseline only works if other programs' GPU use stays the same. A block is flagged if the GPU readings before loading or while loaded move, or the card does not return to the baseline after unloading, by more than 100 MiB (in the final run they moved at most 6 MiB). Flagged blocks' GPU numbers are left out of the averages and listed in the report; their RAM numbers are kept, because RAM is measured for Ollama's process alone.
 
-**Settings** match the speed experiment and are read from [configs/benchmark.json](../../configs/benchmark.json): temperature 0, seed 42, output cap 256 tokens, one request at a time, hash-checked prompts. The team's context is 2048 tokens; the extra contexts are 4096, 8192, 16384 and 32768 (the model's maximum). Each round runs every (version, context) pair once in a shuffled order with a fixed seed; 3 rounds give 5 versions × 5 contexts × 3 = **75 blocks and 600 answers**.
+**Settings** match the speed experiment and are read from [configs/benchmark.json](../../configs/benchmark.json): temperature 0, seed 42, output cap 256 tokens, one request at a time, hash-checked prompts. The shared context is 2,048 tokens, as in the speed test; the extra contexts are 4,096, 8,192, 16,384 and 32,768 (the model's maximum). Each round runs every (version, context) pair once in a shuffled order with a fixed seed; 3 rounds give 5 versions × 5 contexts × 3 = **75 blocks and 600 answers**.
 
 ## The Q2 version
 
-Ollama's `qwen2.5:3b-instruct-q2_K` answers with repeated characters such as "4333333" (on both GPU and CPU on the test laptop, matching Kevin's result on a Mac). Ollama often stops these answers with `token repeat limit reached`. The script records them as `aborted_repeat_limit` and keeps measuring: the model was loaded and generating, so its memory use counts even though its answers do not. Any other error stops the run.
+Ollama's `qwen2.5:3b-instruct-q2_K` answers with repeated characters such as "4333333" (on both GPU and CPU on the test laptop, matching the coding experiment's result on a Mac). Ollama often stops these answers with `token repeat limit reached`. The script records them as `aborted_repeat_limit` and keeps measuring: the model was loaded and generating, so its memory use counts even though its answers do not. Any other error stops the run.
 
-Size and memory do not depend on whether the answers make sense, so this experiment uses the same Q2 file as the rest of the team.
+Size and memory do not depend on whether the answers make sense, so this experiment uses the same Q2 file as the other experiments.
 
 ## Before running
 
@@ -56,9 +54,9 @@ python experiments/memory/measure_memory.py --pilot --notes "Plugged in; Best pe
 python experiments/memory/measure_memory.py --notes "Plugged in; Best performance mode; GPU apps closed"
 ```
 
-The pilot runs 10 short blocks (contexts 2048 and 32768, 2 prompts each). `--storage-only` measures storage without loading any model. Each run writes a new folder `results/memory/MODE-TIMESTAMP/` with the tables, figures and report in its `analysis/` folder. To redo only the analysis: `python experiments/memory/analyze_memory.py RUN_FOLDER --output RUN_FOLDER/analysis-2`.
+The pilot runs 10 short blocks (contexts 2,048 and 32,768, 2 prompts each). `--storage-only` measures storage without loading any model. Each run writes a new folder `results/memory/MODE-TIMESTAMP/` with the tables, figures and report in its `analysis/` folder. To redo only the analysis: `python experiments/memory/analyze_memory.py RUN_FOLDER --output RUN_FOLDER/analysis-2`.
 
-Software tests (a fake Ollama server, never measurements):
+The software tests use a fake Ollama server and fake memory readings, so they check the code but do not measure any model:
 
 ```powershell
 python -m unittest discover -s experiments/memory -p "test_*.py" -v
@@ -76,6 +74,8 @@ python -m unittest discover -s experiments/memory -p "test_*.py" -v
 | requests.jsonl | Every answer, with token counts and any error |
 | analysis/summary.csv | Mean, lowest and highest over rounds for each version and context |
 | analysis/report.md | Tables and figures: storage.png, memory_team_context.png, context_scaling.png |
+
+The final run folder also holds `ollama_memory_log.txt`, the memory lines from Ollama's `server.log` for its 75 loads, copied after the run.
 
 ## Limitations
 
@@ -102,9 +102,9 @@ python -m unittest discover -s experiments/memory -p "test_*.py" -v
 
 All five files together take 15.21 GB.
 
-Q8 is about half the size of FP16, and Q4 is under a third. Every version is above the number in its name, Q2 the most (3.30 bits per weight instead of 2). Quantized files store scaling numbers alongside the weights and keep some weights at higher precision. Q8 stores one 16-bit scaling number for every 32 weights, which gives 8 + 16 ÷ 32 = 8.5 bits per weight. Q4 keeps some weights at 6 bits, and Q2 keeps some at 3, 4 and 6 bits. Both store the word table (which turns word pieces into numbers) at 6 bits. FP16 is slightly above 16 because its small norm and bias weights are stored at 32 bits and the file includes the tokenizer.
+Q8 is about half the size of FP16, and Q4 is under a third. Every version uses more bits per weight than its name suggests, Q2 the most (3.30 instead of 2). Quantized files store scaling numbers alongside the weights and keep some weights at higher precision. Q8 stores one 16-bit scaling number for every 32 weights, which gives 8 + 16 ÷ 32 = 8.5 bits per weight. Q4 keeps some weights at 6 bits, and Q2 keeps some at 3, 4 and 6 bits. Both store the word table (the embedding table, which turns word pieces into numbers) at 6 bits. FP16 is slightly above 16 because its small norm and bias weights are stored at 32 bits and the file includes the tokenizer.
 
-### Memory at the team's context (2,048 tokens)
+### Memory at the shared context (2,048 tokens)
 
 ![Runtime memory at 2,048 tokens](../../results/memory/full-20261214T162221Z/analysis/memory_team_context.png)
 
@@ -156,7 +156,7 @@ The 30,720 extra tokens from 2,048 to 32,768 need 30,720 × 36,864 bytes = 1.13 
 
 Because this cost is the same for every version, quantization saves less at longer contexts. Q4 needs 35% of FP16's GPU memory at 2,048 tokens and 45% at 32,768. Q2 at 32,768 tokens (2.91 GB) needs more than Q4 at 2,048 (2.28 GB).
 
-**Why RAM is small and out of order.** Every version fit on the GPU, so RAM only holds the start copy of the word table, a small working space, and Ollama's own program (about 0.5 GB). The table is 0.62 GB in FP16 and 0.33 GB in Q8, but Q6, Q4 and Q2 all store it at 6 bits (0.26 GB), so those three use nearly the same RAM. Q4 and Q2 come out 0.01–0.02 GB above Q6; that difference is in the program part, not the model. In every block, RAM peaked while answering, about 0.08 GB above idle.
+**Why RAM is small and does not follow file size.** Every version fit on the GPU, so RAM only holds the start copy of the word table, a small working space, and Ollama's own program (about 0.5 GB). The table is 0.62 GB in FP16 and 0.33 GB in Q8, but Q6, Q4 and Q2 all store it at 6 bits (0.26 GB), so those three use nearly the same RAM. Q4 and Q2 come out 0.01–0.02 GB above Q6; that difference is in the program part, not the model. In every block, RAM peaked while answering, about 0.08 GB above idle.
 
 **Why idle and peak GPU memory are nearly the same.** Ollama reserves everything when it loads the model, so answering adds at most 0.01 GB. The number to plan for is what a version takes to load.
 
@@ -164,6 +164,6 @@ Because this cost is the same for every version, quantization saves less at long
 
 - It shows how much disk, GPU memory and RAM each version needs with Ollama 0.40.22 on the test laptop. The numbers are repeatable (identical GPU numbers in all three rounds), and the growth with context matches Ollama's own log.
 - The biggest saving is FP16 → Q8, which cuts about 2.9 GB of both disk and GPU memory. Each step after that saves 0.6–0.75 GB, so whether going below Q8 is worth it depends on the accuracy and speed results.
-- It does not show whether the smaller versions still give good answers, because memory use does not depend on answer quality. Q2 is the smallest version, but all 120 of its answers were nonsense: Ollama stopped 45 for endless repetition, and the other 75 ran to the 256-token limit with repeated digits, commas and blank lines.
-- It does not cover other hardware. On the laptop's 12 GB GPU, every version fit at every context, including FP16 at 32,768 tokens (7.85 GB). FP16 needs 6.57 GB at the team's context, more than a 6 GB GPU has, while Q4 needs 2.28 GB. On a GPU that is too small, Ollama splits the model between the GPU and RAM; that case was not tested.
-- It uses Ollama's default settings. Ollama can also store the KV cache at lower precision, which would shrink the long-context numbers; the default was kept so the settings match the rest of the team's.
+- It does not show whether the smaller versions still give good answers, because memory use does not depend on answer quality. Q2 is the smallest version, but all 120 of its answers were unusable: Ollama stopped 45 for endless repetition, and the other 75 ran to the 256-token limit and were 90% digits, with some commas, line breaks and other symbols.
+- It does not cover other hardware. On the laptop's 12 GB GPU, every version fit at every context, including FP16 at 32,768 tokens (7.85 GB). FP16 needs 6.57 GB at 2,048 tokens, more than a 6 GB GPU has, while Q4 needs 2.28 GB. On a GPU that is too small, Ollama splits the model between the GPU and RAM; that case was not tested.
+- It uses Ollama's default settings. Ollama can also store the KV cache at lower precision, which would shrink the long-context numbers; the default was kept so the settings match the other experiments.

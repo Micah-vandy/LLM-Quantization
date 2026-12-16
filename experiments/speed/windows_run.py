@@ -1,4 +1,4 @@
-"""Run a standalone copy of the GitHub speed experiment on this computer."""
+"""Run the speed pilot and full experiment on Windows, then zip both run folders."""
 import json
 import os
 import subprocess
@@ -9,7 +9,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 import benchmark as bench
 from analyze import analyze
 
-RELEASE = "Micah Speed v3"
+RELEASE = "Speed study v3"
 
 
 def ensure_models(client, conditions):
@@ -51,7 +51,7 @@ def main():
                 print(f"Partial {label}. Only prompts completed across all models will be compared.")
             summary = analyze(folder, folder / "analysis", allow_incomplete=partial)
         except Exception as exc:
-            diagnostic = root / ("Micah-error-" + stamp + ".txt")
+            diagnostic = root / ("speed-error-" + stamp + ".txt")
             lines = [RELEASE, label, str(exc)]
             for name in ("metadata.json", "server_errors.jsonl"):
                 file = folder / name
@@ -73,7 +73,7 @@ def main():
         runs.append(folder)
         if partial and label == "pilot":
             print("The pilot has missing responses. The full run will track failures and compare only matched prompts.")
-    archive = root / ("Micah-results-" + stamp + ".zip")
+    archive = root / ("speed-results-" + stamp + ".zip")
     with ZipFile(archive, "x", ZIP_DEFLATED) as bundle:
         for folder in runs:
             for path in sorted(folder.rglob("*")):

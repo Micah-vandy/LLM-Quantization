@@ -1,4 +1,4 @@
-"""Rebuild Micah's published tables and figures from the December 14 run, offline."""
+"""Rebuild the published speed tables and figures from the December 14 run, offline."""
 import argparse
 import csv
 import hashlib

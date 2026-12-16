@@ -5,7 +5,10 @@ Speed uses all 80 first-turn MT-Bench prompts, covering eight categories, and me
 - `mt_bench_questions.jsonl`: unchanged source questions, including both turns.
 - `mt_bench_first_turn.jsonl`: extracted question ID, category, and first prompt only.
 - `mt_bench_manifest.json`: source revision, URL, counts, retrieval time, and hashes.
+- [FastChat-LICENSE](FastChat-LICENSE): FastChat's Apache-2.0 license, which covers every MT-Bench file in this folder.
 
-Each extracted prompt is sent independently. Do not include answers, reference solutions, or previous conversations in the speed requests. Preserve this snapshot for all conditions and report any later dataset changes.
+Each extracted prompt is sent on its own, without answers, reference solutions, or earlier conversation turns, and all five versions use the same snapshot.
 
-The data is adapted from LMSYS FastChat. See [sources](../docs/sources.md) and the bundled upstream license in [licenses/FastChat-LICENSE](../licenses/FastChat-LICENSE). The math experiment's 10 MT-Bench conversations and answer key are in [experiments/math/math/data/math_questions.json](../experiments/math/math/data/math_questions.json). HumanEval, used for code correctness, is in [humaneval/](humaneval/) with its manifest and MIT license.
+The math experiment uses [math_questions.json](math_questions.json): the 10 MT-Bench math conversations (IDs 111–120) from FastChat commit `b494d0c6b4e7935f1764f8439e75da3e66beccc7`, with an answer key solved independently for this project. HumanEval, used for code correctness, is in [humaneval/](humaneval/) with its manifest and MIT license. Run `python experiments/coding/prepare_humaneval.py` to download it again.
+
+The MT-Bench data is adapted from LMSYS FastChat, as described in [sources](../docs/sources.md).

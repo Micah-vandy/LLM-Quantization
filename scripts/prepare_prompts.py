@@ -40,13 +40,11 @@ def main():
         "upstream_license_sha256": hashlib.sha256(license_bytes).hexdigest(),
     }
     data = ROOT / "data"
-    licenses = ROOT / "licenses"
     data.mkdir(exist_ok=True)
-    licenses.mkdir(exist_ok=True)
     (data / "mt_bench_questions.jsonl").write_bytes(raw)
     (data / "mt_bench_first_turn.jsonl").write_bytes(derived)
     (data / "mt_bench_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    (licenses / "FastChat-LICENSE").write_bytes(license_bytes)
+    (data / "FastChat-LICENSE").write_bytes(license_bytes)
     print(f"Prepared {len(selected)} first-turn prompts in {data}")
 
 

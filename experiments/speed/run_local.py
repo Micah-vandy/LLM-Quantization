@@ -14,7 +14,7 @@ def main():
     parser.add_argument("--pull", action="store_true", help="Download the five models before running")
     parser.add_argument("--full", action="store_true", help="Run all 1,200 requests instead of the 40-request pilot")
     parser.add_argument("--allow-cpu", action="store_true", help="Allow and record CPU/partial GPU offloading; changes the comparison to practical deployment performance")
-    parser.add_argument("--notes", default="", help="Record laptop power/performance mode and server settings")
+    parser.add_argument("--notes", default="", help="Record power/performance mode and server settings")
     args = parser.parse_args()
     for package in ("matplotlib", "numpy", "psutil"):
         if importlib.util.find_spec(package) is None:
