@@ -1,0 +1,22 @@
+[project]
+name = "quant-math"
+version = "0.1.0"
+description = "Math accuracy experiment: Qwen2.5 3B Instruct quantization comparison"
+requires-python = ">=3.13"
+dependencies = [
+    "matplotlib>=3.11",
+    "numpy>=2.3",
+    "requests>=2.34",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

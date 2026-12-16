@@ -25,6 +25,10 @@ models/
 *.mp4
 *.mov
 
+# Speed launcher output (RUN-ME.cmd)
+speed-results-*.zip
+speed-error-*.txt
+
 # Editor / OS files
 .DS_Store
 Thumbs.db

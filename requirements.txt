@@ -1,4 +1,4 @@
-# Shared dependencies; record the tested versions for every run.
+# Shared dependencies for the coding, speed, and memory experiments.
 ollama
 pandas
 -r experiments/speed/requirements.txt

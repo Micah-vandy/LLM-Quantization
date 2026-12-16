@@ -14,6 +14,6 @@ echo Finished. Your results ZIP is in the same folder as RUN-ME.cmd.
 pause
 exit /b 0
 :failed
-echo The benchmark stopped. Copy the error above into the chat.
+echo The benchmark stopped. See the error above.
 pause
 exit /b 1
