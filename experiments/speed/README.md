@@ -1,6 +1,6 @@
 # Generation speed
 
-[Read the speed comparison](../../results/speed/README.md) · [Reproduce the published figures offline](../../results/speed/README.md#reproduce-the-figures)
+[Read the speed comparison](../../results/speed/README.md) | [Reproduce the published figures offline](../../results/speed/README.md#reproduce-the-figures)
 
 ## Question and rationale
 

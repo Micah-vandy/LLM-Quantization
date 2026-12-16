@@ -1,12 +1,10 @@
 # LLM Quantization: Accuracy and Efficiency
 
-A four-person comparison of five versions of **Qwen2.5-3B-Instruct**, from the original 16-bit model down to 2-bit quantization, run locally through **Ollama and Python**: how much accuracy each version keeps on math and coding, and how much speed, memory, and storage it saves.
+A comparison of five versions of **Qwen2.5-3B-Instruct**, from the original 16-bit model down to 2-bit quantization, run locally through **Ollama and Python**: how much accuracy each version keeps on math and coding, and how much speed, memory, and storage it saves.
 
-**Presentation video:** 
+**Presentation video:** [Watch the presentation](https://youtu.be/azQdV7Fsaxo**)
 
-**[Math](experiments/math/README.md) · [Coding](experiments/coding/README.md) · [Speed](results/speed/README.md) · [Memory and storage](experiments/memory/README.md) · [Sources and licenses](docs/sources.md) · [Team contributions](CONTRIBUTIONS.md)**
-
-*AI assistants helped write the code and documentation and made a first pass at grading the math answers. Every math grade was then checked by hand.*
+**[Math](experiments/math/README.md) | [Coding](experiments/coding/README.md) | [Speed](results/speed/README.md) | [Memory and storage](experiments/memory/README.md) | [Sources and licenses](docs/sources.md) | [Team contributions](CONTRIBUTIONS.md)**
 
 ## 1. Purpose and background
 
@@ -133,7 +131,7 @@ Across all five versions, 60 out of 100 answers were correct.
 
 </details>
 
-[Full write-up](experiments/math/README.md) · [Answers, grades, and tables](results/math/) · [Charts](figures/math/)
+[Full write-up](experiments/math/README.md) | [Answers, grades, and tables](results/math/) | [Charts](figures/math/)
 
 ### 4.2 Code correctness
 
@@ -167,7 +165,7 @@ On the 45 prompts where every version returned a response in all three repetitio
 
 Timing uses 135 responses per version. Completion includes every scheduled request. The three repetitions were averaged within each prompt, and the paired speed ratios against FP16 were then averaged across prompts. Error bars show 95% intervals from 2,000 bootstrap samples of prompts.
 
-[Full analysis](results/speed/README.md) · [Measurements](results/speed/measurements.csv) · [Comparison tables](results/speed/comparisons.csv) · [Completion rates](results/speed/completion.csv) · [Run metadata](results/speed/run.json)
+[Full analysis](results/speed/README.md) | [Measurements](results/speed/measurements.csv) | [Comparison tables](results/speed/comparisons.csv) | [Completion rates](results/speed/completion.csv) | [Run metadata](results/speed/run.json)
 
 ### 4.4 RAM, GPU memory, and storage
 
@@ -189,7 +187,7 @@ GPU memory and RAM are the highest reading from loading through answering. The G
 
 Going from 2,048 to 32,768 tokens added 1.28 GB of GPU memory to every version, and RAM grew by about 0.08 GB.
 
-[Full analysis](experiments/memory/README.md) · [Report](results/memory/full-20261214T162221Z/analysis/report.md) · [Summary table](results/memory/full-20261214T162221Z/analysis/summary.csv) · [Ollama memory log](results/memory/full-20261214T162221Z/ollama_memory_log.txt)
+[Full analysis](experiments/memory/README.md) | [Report](results/memory/full-20261214T162221Z/analysis/report.md) | [Summary table](results/memory/full-20261214T162221Z/analysis/summary.csv) | [Ollama memory log](results/memory/full-20261214T162221Z/ollama_memory_log.txt)
 
 ## 5. Discussion
 

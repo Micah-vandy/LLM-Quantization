@@ -1,6 +1,6 @@
 # Qwen2.5-3B speed by quantization level
 
-Generative AI in Practice · 14 December 2026 · [Reproduce the figures](#reproduce-the-figures)
+Generative AI in Practice | 14 December 2026 | [Reproduce the figures](#reproduce-the-figures)
 
 Q4 had the lowest mean request time among the four versions that returned all 240 responses. On the 45 prompts shared by all five versions, it generated tokens at 2.19 times the FP16 rate and reduced average request time from 3.99 to 2.93 seconds (1.94 to 0.88 seconds by Ollama’s own timing, without a fixed 2-second connection delay; see [Measurement and limits](#measurement-and-limits)).
 
@@ -83,7 +83,7 @@ The five-way comparison retained only prompts with all 15 responses. The analysi
 
 Q4 delivered the best combination of speed and completion on this setup. The combined recommendation, which also weighs math accuracy, code correctness, memory and storage, is in the [main README](../../README.md#55-combined-trade-offs).
 
-[Qwen2.5 report](https://arxiv.org/abs/2412.15115) · [MT-Bench](https://arxiv.org/abs/2306.05685) · [Prompts](https://github.com/lm-sys/FastChat/blob/587d5cfa1609a43d192cedb8441cac3c17db105d/fastchat/llm_judge/data/mt_bench/question.jsonl) · [Ollama repeat limit](https://github.com/ollama/ollama/blob/v0.40.22/llm/llama_server.go#L1895-L1906) · [Code](https://github.com/Micah-vandy/LLM-Quantization/tree/61b921e595cf5f65711da60536f7405ced4a9776/experiments/speed)
+[Qwen2.5 report](https://arxiv.org/abs/2412.15115) | [MT-Bench](https://arxiv.org/abs/2306.05685) | [Prompts](https://github.com/lm-sys/FastChat/blob/587d5cfa1609a43d192cedb8441cac3c17db105d/fastchat/llm_judge/data/mt_bench/question.jsonl) | [Ollama repeat limit](https://github.com/ollama/ollama/blob/v0.40.22/llm/llama_server.go#L1895-L1906) | [Code](https://github.com/Micah-vandy/LLM-Quantization/tree/61b921e595cf5f65711da60536f7405ced4a9776/experiments/speed)
 
 ## Reproduce the figures
 
