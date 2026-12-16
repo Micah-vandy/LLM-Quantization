@@ -1,6 +1,0 @@
-model,attempted,missing,correct,accuracy_pct,turn1_pct,turn2_pct,both_turns_pct,delta_fp16_pp
-qwen2.5:3b-instruct-fp16,20,0,18,90.0,100.0,80.0,80.0,0.0
-qwen2.5:3b-instruct-q8_0,20,0,14,70.0,90.0,50.0,50.0,-20.0
-qwen2.5:3b-instruct-q6_K,20,0,14,70.0,100.0,40.0,40.0,-20.0
-qwen2.5:3b-instruct-q4_K_M,20,0,14,70.0,80.0,60.0,50.0,-20.0
-qwen2.5:3b-instruct-q2_K,20,0,0,0.0,0.0,0.0,0.0,-90.0
